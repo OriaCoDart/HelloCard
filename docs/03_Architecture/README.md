@@ -1,4 +1,12 @@
-# 03_UML
+# 🏗️ Architecture
 
-Contenu prévu :
-- À compléter dans le cadre du projet de certification.
+## General structure
+- Frontend: Next.js + Material UI.
+- Backend: PHP MVC.
+- Database: MySQL.
+
+## MVC Explanation
+- Models, Views, Controllers.
+
+## UML Diagrams
+- Use cases, sequence diagrams.

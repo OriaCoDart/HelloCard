@@ -1,4 +1,13 @@
-# 02_MCD_MLD
+# 🗄️ Database
 
-Contenu prévu :
-- À compléter dans le cadre du projet de certification.
+## MCD (Conceptual Data Model)
+- Include diagrams (Looping exports).
+
+## MLD (Logical Data Model)
+- Provide table structure.
+
+## SQL Script
+- hellocard.sql for table creation.
+
+## Justification
+- Explain choices of keys, relations, constraints.

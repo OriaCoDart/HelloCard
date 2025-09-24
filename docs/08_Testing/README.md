@@ -1,4 +1,11 @@
-# 04_Recette
+# 🧪 Testing
 
-Contenu prévu :
-- À compléter dans le cadre du projet de certification.
+## User Scenarios
+- Register, login, create card, download.
+
+## Admin Scenarios
+- Manage users, view stats, apply discounts.
+
+## Technical Tests
+- Responsiveness.
+- Manual and automated tests.

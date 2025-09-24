@@ -1,4 +1,13 @@
-# 06_RGPD
+# 🔐 Security & RGPD
 
-Contenu prévu :
-- À compléter dans le cadre du projet de certification.
+## Authentication
+- Password hashing.
+- Session management.
+
+## Roles
+- User vs Admin.
+
+## RGPD
+- Explicit consent.
+- Right to be forgotten.
+- Invoice archiving.
