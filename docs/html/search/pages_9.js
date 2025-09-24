@@ -1,4 +1,0 @@
-var searchData=
-[
-  ['more_0',['Learn More',['..//Users/ririb/Desktop/HelloCard/front/README.md#autotoc_md1',1,'']]]
-];
