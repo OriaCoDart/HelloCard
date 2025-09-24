@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "doc": "doxygen Doxyfile && open docs/html/index.html"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
