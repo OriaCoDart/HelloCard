@@ -78,3 +78,6 @@ back/config.php
 # ==========================================================
 /vendor/
 composer.lock
+
+# Mail config (private)
+back/config.mail.php
