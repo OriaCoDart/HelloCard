@@ -1,8 +1,16 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ============================================
+# HelloCard Project - Git Ignore
+# Frontend (Next.js) + Backend (PHP) + Docs
+# ============================================
 
-# dependencies
-/node_modules
-/.pnp
+# --- Node.js / Next.js ---
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.npm/
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +18,69 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
+# --- Logs ---
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+*.log
+logs/
 
-# env files (can opt-in for committing if needed)
-.env*
+# --- Env / Secrets ---
+.env
+.env.local
+.env.*.local
 
-# vercel
-.vercel
+# --- Backend PHP ---
+back/config.php
+back/db_test.php
+back/test_query.php
 
-# typescript
+# On garde config.example.php pour montrer la structure sans exposer les secrets
+
+# --- Composer (si utilisé un jour) ---
+vendor/
+composer.lock
+
+# --- Docs générées ---
+docs/html/
+docs/latex/
+Doxyfile.bak
+
+# --- LaTeX ---
+docs/latex/*.aux
+docs/latex/*.log
+docs/latex/*.out
+docs/latex/*.toc
+
+# --- IDE / OS ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.swn
+.idea/
+.vscode/
+*.iml
+
+# --- Cache / tmp ---
+*.cache
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+
+# --- Typescript ---
 *.tsbuildinfo
 next-env.d.ts
+
+# --- Vercel ---
+.vercel
+
+# ============================================
+# END
+# ============================================
