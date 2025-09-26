@@ -2,11 +2,32 @@
 -- Database : HelloCard
 -- Certification DWWM Project
 -- ====================================================
-CREATE DATABASE IF NOT EXISTS hellocard DEFAULT CHARACTER
-SET
-    utf8mb4 DEFAULT COLLATE utf8mb4_general_ci;
+-- This SQL script creates the database schema for the HelloCard application.
+-- It includes tables for user management, business cards, orders, invoices,
+-- email tracking, discounts, and logs.
+-- Initial data is also inserted for roles, an admin user, templates, and mail config.
+-- ========================
+-- Drop existing tables if they exist
+--
+DROP TABLE IF EXISTS logs;
 
-USE hellocard;
+DROP TABLE IF EXISTS sent_email;
+
+DROP TABLE IF EXISTS invoices;
+
+DROP TABLE IF EXISTS orders;
+
+DROP TABLE IF EXISTS business_card;
+
+DROP TABLE IF EXISTS template;
+
+DROP TABLE IF EXISTS address;
+
+DROP TABLE IF EXISTS user_account;
+
+DROP TABLE IF EXISTS user_role;
+
+DROP TABLE IF EXISTS discounts;
 
 -- ========================
 -- Table: user_role
@@ -149,4 +170,93 @@ CREATE TABLE
         target VARCHAR(255),
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES user_account (id_user)
+    );
+
+-- ========================
+-- Table: mail_config
+-- ========================
+CREATE TABLE
+    mail_config (
+        id_config INT AUTO_INCREMENT PRIMARY KEY,
+        no_reply_address VARCHAR(150) NOT NULL,
+        reply_to_address VARCHAR(150) NOT NULL
+    );
+
+-- ========================
+-- Données initiales
+-- ========================
+-- Rôles utilisateurs
+INSERT INTO
+    user_role (role_name)
+VALUES
+    ('Admin'),
+    ('User'),
+    ('Visitor');
+
+-- Utilisateur admin de test
+INSERT INTO
+    user_account (
+        first_name,
+        last_name,
+        email,
+        password,
+        gdpr_consent,
+        consent_date,
+        id_role
+    )
+VALUES
+    (
+        'Oriane',
+        'Barreau',
+        'contact@ecographiste.fr',
+        'password_hash',
+        TRUE,
+        CURRENT_TIMESTAMP,
+        1
+    ),
+    (
+        'Jean',
+        'Dupont',
+        'jean@example.com',
+        'password_hash',
+        TRUE,
+        CURRENT_TIMESTAMP,
+        2
+    );
+
+-- Templates
+INSERT INTO
+    template (
+        template_name,
+        default_format,
+        default_image,
+        default_font,
+        default_text_color,
+        default_background_color
+    )
+VALUES
+    (
+        'Minimal',
+        '85x55',
+        'default1.png',
+        'Arial',
+        '#000000',
+        '#FFFFFF'
+    ),
+    (
+        'Colorful',
+        '55x85',
+        'default2.png',
+        'Roboto',
+        '#FFFFFF',
+        '#0000FF'
+    );
+
+-- Mail config
+INSERT INTO
+    mail_config (no_reply_address, reply_to_address)
+VALUES
+    (
+        'no-reply@hellocard.ecographiste.fr',
+        'contact@ecographiste.fr'
     );

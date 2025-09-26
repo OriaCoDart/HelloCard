@@ -1,0 +1,159 @@
+\chapter{Hello\+Card 🎴 }
+\hypertarget{index}{}\label{index}\index{HelloCard 🎴@{HelloCard 🎴}}
+\label{index_md__r_e_a_d_m_e}%
+\Hypertarget{index_md__r_e_a_d_m_e}%
+\hypertarget{index_autotoc_md1}{}\doxysection{\texorpdfstring{📌 Présentation du projet}{📌 Présentation du projet}}\label{index_autotoc_md1}
+Hello\+Card est une application web développée dans le cadre de la certification {\bfseries{Développeur Web et Web Mobile (DWWM)}}. ~\newline
+ Elle permet de générer des {\bfseries{cartes de visite personnalisées}} et propose deux modes d’utilisation \+:
+
+
+\begin{DoxyItemize}
+\item {\bfseries{Visiteur}} \+: tester la personnalisation sans sauvegarde.
+\item {\bfseries{Utilisateur inscrit}} \+: sauvegarder ses cartes, les télécharger en PDF, simuler une commande et recevoir une facture automatique.
+\end{DoxyItemize}
+
+Ce projet respecte la trame imposée par le {\bfseries{Référentiel Emploi DWWM (RE, p.\+5 et p.\+7)}} et couvre l’ensemble des compétences attendues (C1 → C8).
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md3}{}\doxysection{\texorpdfstring{🎯 Objectifs pédagogiques}{🎯 Objectifs pédagogiques}}\label{index_autotoc_md3}
+
+\begin{DoxyItemize}
+\item Concevoir et développer une application web complète (front + back).
+\item Mettre en place une architecture multicouche claire ({\bfseries{Front Next.\+js / Back PHP MVC}}).
+\item Gérer une base de données relationnelle {\bfseries{My\+SQL}} (MCD \& MLD validés).
+\item Implémenter des fonctionnalités avancées (commandes, facturation, statistiques).
+\item Respecter les normes de sécurité, d’accessibilité et de {\bfseries{RGPD}}.
+\item Déployer en ligne avec un hébergement professionnel ({\bfseries{o2switch}}).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md5}{}\doxysection{\texorpdfstring{🛠️ Stack technique}{🛠️ Stack technique}}\label{index_autotoc_md5}
+\hypertarget{index_autotoc_md6}{}\doxysubsection{\texorpdfstring{Frontend}{Frontend}}\label{index_autotoc_md6}
+
+\begin{DoxyItemize}
+\item {\bfseries{Next.\+js (React + Type\+Script)}}
+\item {\bfseries{Material UI (MUI)}} pour les composants visuels
+\item Gestion d’état avec {\bfseries{React Hooks}}
+\item Connexion à l’\+API back en {\bfseries{REST}}
+\end{DoxyItemize}\hypertarget{index_autotoc_md7}{}\doxysubsection{\texorpdfstring{Backend}{Backend}}\label{index_autotoc_md7}
+
+\begin{DoxyItemize}
+\item {\bfseries{PHP MVC maison}} (architecture claire \+: Models, Views, Controllers)
+\item API REST (CRUD utilisateurs, cartes, commandes, factures)
+\item Sécurité \+: sessions, hashage de mot de passe, {\ttfamily .htaccess}
+\end{DoxyItemize}\hypertarget{index_autotoc_md8}{}\doxysubsection{\texorpdfstring{Base de données}{Base de données}}\label{index_autotoc_md8}
+
+\begin{DoxyItemize}
+\item {\bfseries{My\+SQL}} hébergée sur {\bfseries{o2switch}}
+\item Conçue à partir du {\bfseries{MCD}} et {\bfseries{MLD}} (Looping)
+\item Sauvegarde et restauration automatisées
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md10}{}\doxysection{\texorpdfstring{📂 Structure du projet}{📂 Structure du projet}}\label{index_autotoc_md10}
+Hello\+Card/ ├── back/ → Backend PHP MVC ├── front/ → Frontend Next.\+js + MUI ├── docs/ → Documentation (MCD, UML, Dossier Pro, Doxygen) ├── README.\+md → Présentation du projet └── .gitignore → Fichiers ignorés
+
+markdown Copier le code
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md12}{}\doxysection{\texorpdfstring{🔐 RGPD et sécurité}{🔐 RGPD et sécurité}}\label{index_autotoc_md12}
+
+\begin{DoxyItemize}
+\item Consentement explicite à l’inscription.
+\item {\bfseries{Droit à l’oubli}} \+: suppression définitive du compte et de toutes les données.
+\item Sessions PHP sécurisées ({\ttfamily HTTPOnly}, {\ttfamily Secure}, expiration).
+\item Hashage des mots de passe avec {\bfseries{bcrypt}}.
+\item Sauvegarde et archivage des factures {\bfseries{pendant X années}} (obligation légale).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md14}{}\doxysection{\texorpdfstring{🧾 Commandes \& facturation}{🧾 Commandes \& facturation}}\label{index_autotoc_md14}
+
+\begin{DoxyItemize}
+\item Simulation de commande d’impression (tarifs unitaires).
+\item {\bfseries{Tarifs dégressifs}} appliqués automatiquement (ex \+: -\/10\% si \texorpdfstring{$>$}{>}100 cartes).
+\item Génération automatique de factures {\bfseries{au format PDF}}.
+\item Envoi de la facture par email après chaque commande.
+\item Archivage légal des factures dans la base de données.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md16}{}\doxysection{\texorpdfstring{📊 Statistiques (Admin)}{📊 Statistiques (Admin)}}\label{index_autotoc_md16}
+
+\begin{DoxyItemize}
+\item Dashboard avec filtres {\bfseries{date → date}}.
+\item Nombre de cartes générées, téléchargées, supprimées.
+\item Nombre de commandes validées.
+\item Taux de cartes inachevées (abandonnées avant validation).
+\item Export CSV/\+Excel possible pour les rapports.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md18}{}\doxysection{\texorpdfstring{👤 Fonctionnalités utilisateur}{👤 Fonctionnalités utilisateur}}\label{index_autotoc_md18}
+
+\begin{DoxyItemize}
+\item {\bfseries{Visiteur}} \+: personnalisation libre (sans sauvegarde).
+\item {\bfseries{Utilisateur inscrit}} \+:
+\begin{DoxyItemize}
+\item Créer et sauvegarder plusieurs cartes.
+\item Télécharger une carte en {\bfseries{PDF}}.
+\item Modifier ou supprimer ses cartes.
+\item Passer commande avec facturation.
+\item Consulter l’historique de ses commandes.
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md20}{}\doxysection{\texorpdfstring{📖 Documentation}{📖 Documentation}}\label{index_autotoc_md20}
+Le projet inclut une documentation technique et fonctionnelle dans le dossier {\ttfamily docs/} \+:
+
+
+\begin{DoxyItemize}
+\item {\bfseries{MCD / MLD}} (Looping)
+\item {\bfseries{Diagramme de cas d’utilisation UML}}
+\item {\bfseries{Wireframes}} (Figma, PC-\/first + Mobile-\/first)
+\item {\bfseries{Dossier professionnel}} (conforme au RE DWWM)
+\item {\bfseries{Documentation technique auto-\/générée}} avec {\bfseries{Doxygen}}
+\item {\bfseries{Jeu de tests}} (recettes utilisateurs + admin)
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md22}{}\doxysection{\texorpdfstring{🚀 Déploiement}{🚀 Déploiement}}\label{index_autotoc_md22}
+
+\begin{DoxyItemize}
+\item Hébergement \+: {\bfseries{o2switch}}
+\item Dépôt Git\+Hub \+: {\bfseries{privé}} en développement → {\bfseries{public}} à la soutenance.
+\item Base de données My\+SQL dédiée.
+\item Front déployé en production sur domaine (ex \+: {\ttfamily hellocard.\+fr}).
+\item {\bfseries{Scripts de migration BDD}} inclus.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md24}{}\doxysection{\texorpdfstring{📚 Couverture des compétences DWWM}{📚 Couverture des compétences DWWM}}\label{index_autotoc_md24}
+
+\begin{DoxyItemize}
+\item {\bfseries{C1}} \+: Maquetter une application (Wireframes Figma).
+\item {\bfseries{C2}} \+: Réaliser une interface statique et adaptable (Next.\+js + MUI).
+\item {\bfseries{C3}} \+: Développer une interface dynamique (React Hooks + API REST).
+\item {\bfseries{C4}} \+: Réaliser une interface avec CMS / gestion de contenu (simulation côté back PHP MVC).
+\item {\bfseries{C5}} \+: Créer une base de données (MCD, MLD, SQL My\+SQL).
+\item {\bfseries{C6}} \+: Développer les composants d’accès aux données (CRUD avec PDO).
+\item {\bfseries{C7}} \+: Développer le back-\/end (PHP MVC + sécurité).
+\item {\bfseries{C8}} \+: Préparer et exécuter les tests (recettes fonctionnelles et admin).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md26}{}\doxysection{\texorpdfstring{👩‍💻 Auteur}{👩‍💻 Auteur}}\label{index_autotoc_md26}
+Projet réalisé par {\bfseries{Oriane Barreau}} dans le cadre de la certification {\bfseries{DWWM}}. ~\newline
+ Alternance chez {\bfseries{Cybertek/\+Grosbill}} et formation {\bfseries{AFPA}}.
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md28}{}\doxysection{\texorpdfstring{🔮 Perspectives}{🔮 Perspectives}}\label{index_autotoc_md28}
+
+\begin{DoxyItemize}
+\item Intégration d’une {\bfseries{API d’impression réelle}} (Exaprint, Moo, Vistaprint).
+\item Module statistique avancé avec visualisations graphiques.
+\item Personnalisation multi-\/modèles (templates de cartes variés).
+\item Export CSV/\+Excel automatisé des commandes et factures.
+\item Authentification OAuth (Google, Linked\+In). 
+\end{DoxyItemize}
