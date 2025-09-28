@@ -14,9 +14,9 @@ class OrderController
         $stmt = $pdo->query("
             SELECT o.*, u.first_name, u.last_name, u.email, bc.card_name
             FROM orders o
-            JOIN user_account u ON o.id_user = u.id_user  
-            JOIN business_card bc ON o.card_id = bc.card_id
-            ORDER BY o.order_id DESC
+            JOIN user_account u ON o.user_id = u.id_user
+            JOIN business_card bc ON o.card_id = bc.id_card
+            ORDER BY o.id_order DESC
         ");
         $orders = $stmt->fetchAll();
 
@@ -46,7 +46,7 @@ class OrderController
         foreach ($orders as $order) {
             $statusBadge = $order['status'] === 'paid' ? 'bg-success' : 'bg-warning';
             $content .= "<tr>
-                <td>{$order['order_id']}</td>
+                <td>{$order['id_order']}</td>
                 <td>{$order['first_name']} {$order['last_name']}</td>
                 <td>{$order['card_name']}</td>
                 <td>{$order['quantity']}</td>
@@ -55,7 +55,7 @@ class OrderController
                 <td>";
 
             if ($order['status'] !== 'paid') {
-                $content .= "<a href='/back/public/index.php?route=admin/orders/invoice&id={$order['order_id']}' 
+                $content .= "<a href='/back/public/index.php?route=admin/orders/invoice&id={$order['id_order']}' 
                            class='btn btn-sm btn-success' 
                            onclick='return confirm(\"Générer la facture et marquer comme payé?\")'>
                            Facturer

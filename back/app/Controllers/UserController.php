@@ -73,19 +73,19 @@ class UserController
 
         foreach ($users as $user) {
             $content .= "<tr>
-                <td>{$user['id_user']}</td>
-                <td>" . htmlspecialchars($user['first_name'] . ' ' . $user['last_name']) . "</td>
-                <td>" . htmlspecialchars($user['email']) . "</td>
-                <td><span class='badge bg-secondary'>" . htmlspecialchars($user['role_name']) . "</span></td>
-                <td>" . date('d/m/Y', strtotime($user['date_created_at'])) . "</td>
-                <td>
-                    <a href='/back/public/index.php?route=admin/users/delete&id={$user['id_user']}' 
-                       class='btn btn-sm btn-danger' 
-                       onclick='return confirm(\"Anonymiser cet utilisateur (RGPD)?\")'>
-                       Supprimer (RGPD)
-                    </a>
-                </td>
-            </tr>";
+        <td>{$user['id_user']}</td>
+        <td>" . htmlspecialchars($user['first_name'] . ' ' . $user['last_name']) . "</td>
+        <td>" . htmlspecialchars($user['email']) . "</td>
+        <td><span class='badge bg-secondary'>" . htmlspecialchars($user['id_role']) . "</span></td>
+<td>" . ($user['consent_date'] ? date('d/m/Y', strtotime($user['consent_date'])) : 'N/A') . "</td>
+        <td>
+            <a href='/back/public/index.php?route=admin/users/delete&id={$user['id_user']}' 
+               class='btn btn-sm btn-danger' 
+               onclick='return confirm(\"Anonymiser cet utilisateur (RGPD)?\")'>
+               Supprimer (RGPD)
+            </a>
+        </td>
+    </tr>";
         }
 
         $content .= "</tbody></table></div></div></div>";

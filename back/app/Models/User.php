@@ -26,16 +26,14 @@ class User
      */
     public function getAll()
     {
-        $stmt = $this->pdo->query("
-            SELECT u.id_user, u.first_name, u.last_name, u.email, 
-                   u.date_created_at, r.role_name 
-            FROM user_account u 
-            LEFT JOIN user_role r ON u.id_role = r.id_role 
-            ORDER BY u.date_created_at DESC
-        ");
+        $query = "SELECT u.id_user, u.first_name, u.last_name, u.email, u.consent_date, u.id_role 
+              FROM user_account u 
+              ORDER BY u.consent_date DESC";
+
+        $stmt = $this->pdo->prepare($query);
+        $stmt->execute();
         return $stmt->fetchAll();
     }
-
     /**
      * @brief Get user statistics
      * @return array User counts by role

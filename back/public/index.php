@@ -56,11 +56,6 @@ switch ($path) {
         $controller->dashboard();
         break;
 
-    default:
-        http_response_code(404);
-        echo "<h2>404 - Route '$path' not found</h2>";
-        break;
-
     case 'admin/users':
         require_once __DIR__ . '/../app/Controllers/UserController.php';
         $controller = new UserController();
@@ -83,5 +78,19 @@ switch ($path) {
         require_once __DIR__ . '/../app/Controllers/OrderController.php';
         $controller = new OrderController();
         $controller->generateInvoice();
+        break;
+
+    case 'admin/invoices':
+        echo "
+        <div class='container mt-5'>
+            <h1>Gestion des Factures</h1>
+            <p>Fonctionnalité en cours de développement</p>
+            <a href='/back/public/index.php?route=admin/dashboard' class='btn btn-secondary'>← Retour Dashboard</a>
+        </div>";
+        break;
+
+    default:
+        http_response_code(404);
+        echo "<h2>404 - Route '$path' not found</h2>";
         break;
 }

@@ -148,7 +148,7 @@ HelloCard/
 ## 👩‍💻 Auteur
 
 Projet réalisé par **Oriane Barreau**  
-📍 Alternance : **Cybertek / Grosbill**  
+📍 Alternance : **Cybertek**  
 🎓 Formation : **AFPA - Titre DWWM**
 
 ---
