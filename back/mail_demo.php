@@ -1,9 +1,10 @@
 <?php
-require __DIR__ . "/vendor/autoload.php";   // PHPMailer autoload
-require __DIR__ . "/config.mail.php";      // Load centralized mail config
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+
+require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/config.mail.php';
 
 $mail = new PHPMailer(true);
 
@@ -14,18 +15,17 @@ try {
     $mail->SMTPAuth   = true;
     $mail->Username   = $mail_username;
     $mail->Password   = $mail_password;
-    $mail->SMTPSecure = $mail_smtp_secure;
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // SSL/TLS
     $mail->Port       = $mail_port;
 
     // Recipients
     $mail->setFrom($mail_from, $mail_from_name);
-    $mail->addReplyTo($mail_reply_to, "Support HelloCard");
     $mail->addAddress("contact@ecographiste.fr"); // pour les tests
 
     // Content
     $mail->isHTML(true);
-    $mail->Subject = "✅ Test email depuis HelloCard";
-    $mail->Body    = "<p>Ceci est un test depuis <b>HelloCard</b>. Tout fonctionne 🎉</p>";
+    $mail->Subject = "✅ Test HelloCard SMTP";
+    $mail->Body    = "Ceci est un <b>test</b> de l’email SMTP configuré via o2switch.";
 
     $mail->send();
     echo "✅ Email envoyé avec succès !";

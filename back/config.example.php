@@ -1,54 +1,25 @@
 <?php
 
 /**
- * @file config.example.php
- * @brief Example configuration file for database connection.
- *
- * Copy this file to `config.php` and update the values
- * with your real database credentials.
- *
- * IMPORTANT:
- * - Never commit `config.php` to GitHub (it is ignored in .gitignore).
- * - This example file is safe to share.
+ * Example configuration file for the HelloCard database
+ * 
+ * ⚠️ This file is just a template. 
+ * ⚠️ Never put your real credentials here.
+ * 
+ * Copy this file as `config.php` and fill in your actual connection details.
  */
 
-/**
- * @var string $DB_HOST
- * Database host (e.g., localhost or IP address of the server).
- */
-$DB_HOST = "localhost";
+return [
+    'db' => [
+        'host' => 'localhost',               // MySQL host (usually 'localhost')
+        'dbname' => 'baorXXXX_hellocard',    // Database name on o2switch
+        'username' => 'baorXXXX_hc_user',    // MySQL username
+        'password' => 'YOUR_PASSWORD',       // MySQL password
+        'charset'  => 'utf8mb4'              // Recommended character set
+    ],
 
-/**
- * @var string $DB_NAME
- * Database name for the project.
- */
-$DB_NAME = "hellocard_db";
-
-/**
- * @var string $DB_USER
- * Database username.
- */
-$DB_USER = "username";
-
-/**
- * @var string $DB_PASS
- * Database password (replace with a strong one in config.php).
- */
-$DB_PASS = "password";
-
-/**
- * @var string $DB_CHARSET
- * Character set to use for the database connection.
- */
-$DB_CHARSET = "utf8mb4";
-
-/**
- * Example PDO connection (to be used in your code).
- * Uncomment in `config.php` if you want to test directly.
- */
-// try {
-//     $pdo = new PDO("mysql:host=$DB_HOST;dbname=$DB_NAME;charset=$DB_CHARSET", $DB_USER, $DB_PASS);
-//     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-// } catch (PDOException $e) {
-//     die("Database connection failed: " . $e->getMessage());
-// }
+    'mail' => [
+        'no_reply' => 'no-reply@hellocard.ecographiste.fr', // Outgoing sender email
+        'reply_to' => 'contact@ecographiste.fr'             // Default reply-to email
+    ]
+];

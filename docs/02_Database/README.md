@@ -1,13 +1,19 @@
-# 🗄️ Database
+# Database Implementation
 
-## MCD (Conceptual Data Model)
-- Include diagrams (Looping exports).
+## MCD/MLD Validated
 
-## MLD (Logical Data Model)
-- Provide table structure.
+- All tables created and operational
+- User authentication functional
+- RGPD compliance implemented
 
-## SQL Script
-- hellocard.sql for table creation.
+## Key Features
 
-## Justification
-- Explain choices of keys, relations, constraints.
+- User management with role-based access
+- Order processing with invoice generation
+- Email automation system
+- Secure password hashing
+
+## Statistics
+
+- Current users: [show from dashboard]
+- Cards created: [show from dashboard]
