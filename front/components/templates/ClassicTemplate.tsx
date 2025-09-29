@@ -1,27 +1,56 @@
+/**
+ * @file ClassicTemplate.tsx
+ * @brief Classic business card template component
+ * @author HelloCard Team
+ * @version 1.0
+ * @since 2025-09-29
+ */
+
 import React from "react";
 
-// Interface defining the structure of card data
+/**
+ * @interface CardData
+ * @brief Interface defining the structure of card data
+ */
 export interface CardData {
-  name: string;
-  title: string;
-  email: string;
-  phone: string;
-  image?: string;
+  name: string /**< Full name of the person */;
+  title: string /**< Job title or position */;
+  email: string /**< Email address */;
+  phone: string /**< Phone number */;
+  image?: string /**< Optional logo or personal image URL */;
 }
 
-// Interface defining color palette structure
+/**
+ * @interface Colors
+ * @brief Interface defining color palette structure
+ */
 export interface Colors {
-  primary: string;
-  text: string;
-  background: string;
+  primary: string /**< Primary accent color */;
+  text: string /**< Main text color */;
+  background: string /**< Card background color */;
 }
 
+/**
+ * @interface Props
+ * @brief Component props interface
+ */
 interface Props {
-  data: CardData;
-  colors: Colors;
+  data: CardData /**< Card content data */;
+  colors: Colors /**< Color palette to apply */;
 }
 
-// Classic business card template component with professional layout
+/**
+ * @brief Classic business card template component with professional layout
+ * @param {Props} props - Component props containing card data and colors
+ * @returns {JSX.Element} Rendered business card component
+ *
+ * @details
+ * This component displays a business card with:
+ * - Standard dimensions (85mm x 55mm scaled for display)
+ * - Optional logo/image in top-right corner
+ * - Name, title, and contact information
+ * - Customizable color scheme
+ */
 export const ClassicTemplate: React.FC<Props> = ({ data, colors }) => (
   <div
     style={{
