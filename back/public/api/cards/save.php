@@ -6,7 +6,7 @@
  * @author HelloCard Team
  */
 
-require_once '../../../app/Services/Database.php';
+require_once '../../app/Services/Database.php';
 
 // CORS headers
 header('Access-Control-Allow-Origin: *');
