@@ -1,27 +1,96 @@
 # ==========================================================
-# Node.js / Next.js
-# ----------------------------------------------------------
-# Ignore all dependencies, build artifacts and lockfiles
-# These files are regenerated on install or build.
+# HelloCard - Professional .gitignore
 # ==========================================================
-node_modules/         # Installed dependencies (never push)
-.next/                # Next.js build output
-out/                  # Exported static site
-dist/                 # Compiled project files
-build/                # Build artifacts
-npm-debug.log*        # NPM debug logs
-yarn-debug.log*       # Yarn debug logs
-yarn-error.log*       # Yarn error logs
-package-lock.json     # Lock file (not tracked to avoid conflicts)
-pnpm-lock.yaml        # PNPM lock file
-bun.lockb             # Bun lock file
+# Author: Oriane Barreau
+# Project: HelloCard (DWWM Certification)
+# Purpose: Exclude sensitive data, dependencies, and
+#          temporary files from version control
+# ==========================================================
 
 # ==========================================================
-# macOS system files
+# CRITICAL: Environment Variables & Credentials
 # ----------------------------------------------------------
-# These files are automatically created by macOS and
-# must never be pushed into the repository.
+# NEVER push passwords, API keys, or JWT secrets.
+# Use .env.example as a template for teammates.
 # ==========================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# PHP Back-end sensitive configs
+back/config.php
+back/config/mail.php
+back/config/jwt.php
+
+# ==========================================================
+# PHP Dependencies & Autoload
+# ----------------------------------------------------------
+# Composer dependencies (regenerated with `composer install`)
+# WARNING: composer.lock MUST be versioned (for reproducibility)
+# ==========================================================
+**/vendor/
+
+# ==========================================================
+# Node.js / Next.js Dependencies
+# ----------------------------------------------------------
+# NPM/Yarn dependencies (regenerated with `npm install`)
+# WARNING: package-lock.json MUST be versioned
+# ==========================================================
+node_modules/
+pnpm-lock.yaml
+bun.lockb
+
+# ==========================================================
+# Build Artifacts & Cache
+# ----------------------------------------------------------
+.next/
+out/
+dist/
+build/
+back/.phpunit.cache/
+back/cache/
+back/logs/*.log
+
+# ==========================================================
+# Database Files
+# ----------------------------------------------------------
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+phpmyadmin/
+sql/
+
+# ==========================================================
+# Logs & Debug Files
+# ----------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================================================
+# IDE & Editor Settings
+# ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+
+# ==========================================================
+# Operating System Files
+# ----------------------------------------------------------
+# macOS
 .DS_Store
 .AppleDouble
 .LSOverride
@@ -30,54 +99,58 @@ Icon?
 .Spotlight-V100
 .Trashes
 
-# ==========================================================
-# IDE and Editor settings
-# ----------------------------------------------------------
-# Ignore local settings from editors (VSCode, WebStorm, etc.)
-# to avoid pushing personal configuration.
-# ==========================================================
-.vscode/
-.idea/
-*.swp
-*.swo
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 
-# ==========================================================
-# Environment variables
-# ----------------------------------------------------------
-# Do not push sensitive information such as DB credentials,
-# API keys, or JWT secrets. Instead, use config.example.php
-# or .env.example as a template for teammates.
-# ==========================================================
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Linux
+.directory
+.Trash-*
 
 # ==========================================================
 # Test & Coverage
 # ----------------------------------------------------------
-# Ignore test coverage reports and temporary logs.
-# ==========================================================
 coverage/
-*.log
-*.pid
-*.seed
-*.pid.lock
+.nyc_output/
+*.lcov
+phpunit.xml
+.phpunit.result.cache
 
 # ==========================================================
-# PHP Back-end
+# Temporary Files
 # ----------------------------------------------------------
-# Ignore sensitive config (database credentials, etc.)
-# Provide a config.example.php file instead.
-# ==========================================================
-back/config.php
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+*.old
+
+# Uploaded files in development
+back/public/uploads/*.jpg
+back/public/uploads/*.png
+back/public/uploads/*.pdf
+!back/public/uploads/.gitkeep
 
 # ==========================================================
-# PHP dependencies 
-# ==========================================================
-/vendor/
-composer.lock
+# Documentation Auto-Generated
+# ----------------------------------------------------------
+docs/html/
+docs/latex/
+docs/xml/
 
-# Mail config (private)
-back/config.mail.php
+# ==========================================================
+# Security Certificates
+# ----------------------------------------------------------
+*.pem
+*.key
+*.crt
+*.p12
+
+# ==========================================================
+# Project Specific
+# ----------------------------------------------------------
+wave-admin/
+components/backup/
