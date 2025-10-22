@@ -1,19 +1,14 @@
-# Database Implementation
+# 📊 Base de données HelloCard
 
-## MCD/MLD Validated
+## Backup SQL
+Fichier : `database_backup_20251022.sql`
 
-- All tables created and operational
-- User authentication functional
-- RGPD compliance implemented
+**Contenu :**
+- 11 tables complètes
+- 5 cartes de visite de test
+- 3 utilisateurs (1 admin + 2 users)
+- 4 templates
 
-## Key Features
+## Import local (MAMP)
 
-- User management with role-based access
-- Order processing with invoice generation
-- Email automation system
-- Secure password hashing
-
-## Statistics
-
-- Current users: [show from dashboard]
-- Cards created: [show from dashboard]
+Via phpMyAdmin : Importer le fichier SQL
