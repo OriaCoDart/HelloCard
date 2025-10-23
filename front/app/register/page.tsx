@@ -244,7 +244,7 @@ export default function RegisterPage() {
             disabled={
               loading ||
               !passwordCriteria.length ||
-              (formData.confirmPassword && !passwordCriteria.match)
+              (!!formData.confirmPassword && !passwordCriteria.match)
             }
           >
             {loading ? "Inscription en cours..." : "Créer mon compte"}
