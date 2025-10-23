@@ -51,19 +51,22 @@ class Card
     public function create($data)
     {
         $query = "INSERT INTO business_card (
-            id_user, 
-            card_name, 
-            font, 
-            text_color, 
-            background_color, 
-            image, 
-            social_icons, 
-            status, 
-            price_ht, 
-            id_template, 
-            template_id, 
-            custom_data
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        id_user, 
+        card_name, 
+        font, 
+        text_color, 
+        background_color, 
+        image, 
+        social_icons, 
+        status, 
+        price_ht, 
+        id_template, 
+        template_id, 
+        custom_data
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        // Si id_template n'est pas fourni, utiliser 1 par défaut (template classic)
+        $idTemplate = $data['id_template'] ?? 1;
 
         $stmt = $this->pdo->prepare($query);
         $success = $stmt->execute([
@@ -76,8 +79,8 @@ class Card
             $data['social_icons'] ?? null,
             $data['status'] ?? 'draft',
             $data['price_ht'] ?? 0.00,
-            $data['id_template'] ?? null,
-            $data['template_id'] ?? 'classic',
+            $idTemplate,  // ID numérique du template
+            $data['template_id'] ?? 'classic',  // Nom du template
             $data['custom_data'] ?? null
         ]);
 
