@@ -1,10 +1,30 @@
 "use client";
 
-import { Box, Container, Typography, Link as MuiLink } from "@mui/material";
+import {
+  Box,
+  Container,
+  Typography,
+  Link as MuiLink,
+  Button,
+} from "@mui/material";
 import Link from "next/link";
+import SettingsIcon from "@mui/icons-material/Settings";
 
+/**
+ * Footer component with legal links and cookie management
+ * @returns {JSX.Element} Footer component
+ */
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+
+  /**
+   * Open cookie settings by clearing consent and reloading page
+   */
+  const handleManageCookies = () => {
+    localStorage.removeItem("cookieConsent");
+    localStorage.removeItem("cookieConsentDate");
+    window.location.reload();
+  };
 
   return (
     <Box
@@ -34,13 +54,14 @@ export default function Footer() {
             © {currentYear} HelloCard - Tous droits réservés
           </Typography>
 
-          {/* Liens légaux */}
+          {/* Legal links */}
           <Box
             sx={{
               display: "flex",
               flexWrap: "wrap",
               gap: { xs: 1, md: 3 },
               justifyContent: "center",
+              alignItems: "center",
             }}
           >
             <Link href="/mentions-legales" passHref legacyBehavior>
@@ -82,6 +103,23 @@ export default function Footer() {
                 Confidentialité
               </MuiLink>
             </Link>
+
+            {/* Cookie settings button */}
+            <Button
+              size="small"
+              startIcon={<SettingsIcon />}
+              onClick={handleManageCookies}
+              sx={{
+                fontSize: "0.875rem",
+                textTransform: "none",
+                color: "text.secondary",
+                "&:hover": {
+                  backgroundColor: "action.hover",
+                },
+              }}
+            >
+              Gérer les cookies
+            </Button>
           </Box>
 
           {/* Contact */}
