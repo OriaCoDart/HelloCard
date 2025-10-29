@@ -1,235 +1,645 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useRef } from "react";
 import {
   Container,
-  Grid,
   Paper,
-  Typography,
   TextField,
   Button,
+  Grid,
+  Typography,
   Box,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  FormControlLabel,
+  Checkbox,
+  Alert,
+  CircularProgress,
+  ToggleButton,
+  ToggleButtonGroup,
 } from "@mui/material";
-import {
-  ClassicTemplate,
-  CardData,
-  Colors,
-} from "../../components/templates/ClassicTemplate";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import CreditCardIcon from "@mui/icons-material/CreditCard";
+import ViewAgendaIcon from "@mui/icons-material/ViewAgenda";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 /**
- * @brief Predefined color palettes for business cards
- * @details Array containing 4 different color themes (Corporate, Creative, Minimal, Nature)
+ * Business card form data interface
  */
-const COLOR_PALETTES: Colors[] = [
-  { primary: "#1976d2", text: "#333333", background: "#ffffff" },
-  { primary: "#e91e63", text: "#2c2c2c", background: "#f8f9fa" },
-  { primary: "#000000", text: "#333333", background: "#ffffff" },
-  { primary: "#4caf50", text: "#2e2e2e", background: "#fafafa" },
-];
+interface CardFormData {
+  name: string;
+  title: string;
+  email: string;
+  phone: string;
+  website: string;
+  theme: number;
+  logo: string;
+  layout: "horizontal" | "vertical";
+}
 
 /**
- * @file CardGenerator.tsx
- * @brief Card Generator Page Component
- * @details Allows users to create and customize business cards with real-time preview
- *
- * Features:
- * - Form inputs for card information (name, title, email, phone)
- * - Color palette selection (4 predefined themes)
- * - Live preview of business card
- * - Form validation (requires name and email)
- *
- * @author HelloCard Team
- * @version 1.0
- * @since 2025-09-29
+ * Generator page component
+ * Allows users to create and download business cards
+ * @returns {JSX.Element} Generator page
  */
-export default function CardGenerator() {
-  /**
-   * @brief State management for card content data
-   * @type {CardData}
-   */
-  const [cardData, setCardData] = useState<CardData>({
+export default function GeneratorPage() {
+  const [formData, setFormData] = useState<CardFormData>({
     name: "",
     title: "",
     email: "",
     phone: "",
+    website: "",
+    theme: 1,
+    logo: "",
+    layout: "horizontal",
   });
 
-  /**
-   * @brief State management for selected color palette
-   * @type {Colors}
-   */
-  const [selectedPalette, setSelectedPalette] = useState<Colors>(
-    COLOR_PALETTES[0]
-  );
+  const [openLeadDialog, setOpenLeadDialog] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+
+  // Reference to card preview for PDF generation
+  const cardPreviewRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Available color themes
+  const themes = [
+    { id: 1, name: "THÈME 1", color: "#1976d2" },
+    { id: 2, name: "THÈME 2", color: "#d32f2f" },
+    { id: 3, name: "THÈME 3", color: "#000" },
+    { id: 4, name: "THÈME 4", color: "#2e7d32" },
+  ];
+
+  const selectedTheme =
+    themes.find((t) => t.id === formData.theme) || themes[0];
 
   /**
-   * @brief Handle form input changes and update card data in real-time
-   * @param {keyof CardData} field - The field name to update (name, title, email, phone)
-   * @param {string} value - The new value for the field
-   * @returns {void}
+   * Handle form field changes
+   * @param {string} field - Field name
    */
-  const handleInputChange = (field: keyof CardData, value: string) => {
-    setCardData((prev) => ({ ...prev, [field]: value }));
+  const handleChange =
+    (field: keyof CardFormData) => (e: React.ChangeEvent<HTMLInputElement>) => {
+      setFormData({ ...formData, [field]: e.target.value });
+    };
+
+  /**
+   * Handle theme selection
+   * @param {number} themeId - Selected theme ID
+   */
+  const handleThemeChange = (themeId: number) => {
+    setFormData({ ...formData, theme: themeId });
   };
 
   /**
-   * @brief Handle card save to database via API
-   * @returns {Promise<void>}
+   * Handle layout change (horizontal/vertical)
    */
-  const handleSave = async () => {
+  const handleLayoutChange = (
+    event: React.MouseEvent<HTMLElement>,
+    newLayout: "horizontal" | "vertical" | null
+  ) => {
+    if (newLayout !== null) {
+      setFormData({ ...formData, layout: newLayout });
+    }
+  };
+
+  /**
+   * Handle logo upload
+   */
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Check file type
+    if (!file.type.startsWith("image/")) {
+      alert("Veuillez sélectionner une image (PNG, JPG, etc.)");
+      return;
+    }
+
+    // Check file size (max 2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      alert("L'image est trop volumineuse (max 2MB)");
+      return;
+    }
+
+    // Convert to base64
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFormData({ ...formData, logo: reader.result as string });
+    };
+    reader.readAsDataURL(file);
+  };
+
+  /**
+   * Remove uploaded logo
+   */
+  const handleRemoveLogo = () => {
+    setFormData({ ...formData, logo: "" });
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  /**
+   * Validate form and open consent dialog
+   */
+  const handleSaveClick = () => {
+    if (!formData.name || !formData.email) {
+      alert("Veuillez remplir au minimum le nom et l'email");
+      return;
+    }
+    setOpenLeadDialog(true);
+  };
+
+  /**
+   * Generate PDF from card preview
+   */
+  const generatePDF = async () => {
+    if (!cardPreviewRef.current) return;
+
+    setIsGeneratingPDF(true);
+
     try {
-      const response = await fetch(
-        "https://hellocard.ecographiste.fr/back/public/api/cards/save.php",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: cardData.name,
-            title: cardData.title,
-            email: cardData.email,
-            phone: cardData.phone,
-            template_id: "classic",
-            colors: selectedPalette,
-          }),
-        }
+      // Capture card preview as image with high quality
+      const canvas = await html2canvas(cardPreviewRef.current, {
+        scale: 3,
+        backgroundColor: "#ffffff",
+        logging: false,
+        useCORS: true,
+      });
+
+      // Create PDF with correct dimensions (business card format)
+      const isHorizontal = formData.layout === "horizontal";
+
+      // Business card dimensions in mm
+      const pdfWidth = isHorizontal ? 85 : 55;
+      const pdfHeight = isHorizontal ? 55 : 85;
+
+      const pdf = new jsPDF({
+        orientation: isHorizontal ? "landscape" : "portrait",
+        unit: "mm",
+        format: [pdfWidth, pdfHeight],
+      });
+
+      // Calculate dimensions to maintain aspect ratio
+      const imgData = canvas.toDataURL("image/png", 1.0);
+
+      // Add image to PDF with correct dimensions
+      pdf.addImage(
+        imgData,
+        "PNG",
+        0,
+        0,
+        pdfWidth,
+        pdfHeight,
+        undefined,
+        "FAST"
       );
 
-      const result = await response.json();
+      // Download PDF
+      const fileName = `carte-visite-${formData.name
+        .replace(/\s+/g, "-")
+        .toLowerCase()}.pdf`;
+      pdf.save(fileName);
 
-      if (result.success) {
-        alert("✅ Carte sauvegardée avec succès ! ID: " + result.card_id);
-      } else {
-        alert("❌ Erreur: " + result.message);
-      }
+      console.log("✅ PDF generated successfully:", fileName);
     } catch (error) {
-      alert("❌ Erreur de connexion: " + error);
+      console.error("❌ Error generating PDF:", error);
+      alert("Erreur lors de la génération du PDF. Veuillez réessayer.");
+    } finally {
+      setIsGeneratingPDF(false);
     }
+  };
+
+  /**
+   * Handle download with marketing consent
+   * Save lead data and generate PDF
+   */
+  const handleDownloadWithConsent = async () => {
+    if (!marketingConsent) {
+      alert(
+        "Veuillez accepter de recevoir nos offres pour télécharger votre carte"
+      );
+      return;
+    }
+
+    // Save lead data to localStorage
+    const leadData = {
+      ...formData,
+      logo: formData.logo ? "logo_uploaded" : "no_logo",
+      marketingConsent: true,
+      timestamp: new Date().toISOString(),
+      source: "generator_without_account",
+    };
+
+    const existingLeads = JSON.parse(
+      localStorage.getItem("hellocard_leads") || "[]"
+    );
+    existingLeads.push(leadData);
+    localStorage.setItem("hellocard_leads", JSON.stringify(existingLeads));
+
+    setSaveSuccess(true);
+
+    // Generate and download PDF
+    await generatePDF();
+
+    // Close dialog after success
+    setTimeout(() => {
+      setOpenLeadDialog(false);
+      setSaveSuccess(false);
+      setMarketingConsent(false);
+    }, 1500);
   };
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
-      {/* Page title */}
-      <Typography variant="h4" gutterBottom align="center">
+      <Typography variant="h3" component="h1" align="center" gutterBottom>
         Générateur de Carte de Visite
       </Typography>
 
       <Grid container spacing={4}>
-        {/* @section Form Section - Left column with input fields */}
+        {/* Form Section */}
         <Grid item xs={12} md={6}>
           <Paper sx={{ p: 3 }}>
             <Typography variant="h6" gutterBottom>
               Vos informations
             </Typography>
 
-            {/* Full name input field */}
             <TextField
               fullWidth
               label="Nom complet"
-              value={cardData.name}
-              onChange={(e) => handleInputChange("name", e.target.value)}
-              sx={{ mb: 2 }}
+              value={formData.name}
+              onChange={handleChange("name")}
+              margin="normal"
+              required
               placeholder="Ex: Jean Dupont"
             />
 
-            {/* Job title/position input field */}
             <TextField
               fullWidth
               label="Titre/Fonction"
-              value={cardData.title}
-              onChange={(e) => handleInputChange("title", e.target.value)}
-              sx={{ mb: 2 }}
+              value={formData.title}
+              onChange={handleChange("title")}
+              margin="normal"
               placeholder="Ex: Développeur Web"
             />
 
-            {/* Email address input field with validation */}
             <TextField
               fullWidth
               label="Email"
               type="email"
-              value={cardData.email}
-              onChange={(e) => handleInputChange("email", e.target.value)}
-              sx={{ mb: 2 }}
-              placeholder="Ex: jean@exemple.com"
+              value={formData.email}
+              onChange={handleChange("email")}
+              margin="normal"
+              required
+              placeholder="Ex: contact@exemple.fr"
             />
 
-            {/* Phone number input field (optional) */}
             <TextField
               fullWidth
               label="Téléphone"
-              value={cardData.phone}
-              onChange={(e) => handleInputChange("phone", e.target.value)}
-              sx={{ mb: 3 }}
+              value={formData.phone}
+              onChange={handleChange("phone")}
+              margin="normal"
               placeholder="Ex: +33 6 12 34 56 78"
             />
 
-            {/* @subsection Color Palette Selection */}
-            <Typography variant="subtitle1" gutterBottom>
-              Palette de couleurs
-            </Typography>
-            <Grid container spacing={1} sx={{ mb: 3 }}>
-              {COLOR_PALETTES.map((palette, index) => (
-                <Grid item xs={3} key={index}>
-                  {/* Color theme button - active state changes background */}
-                  <Button
-                    fullWidth
-                    variant={
-                      selectedPalette === palette ? "contained" : "outlined"
-                    }
-                    onClick={() => setSelectedPalette(palette)}
-                    sx={{
-                      minHeight: "40px",
-                      backgroundColor:
-                        selectedPalette === palette
-                          ? palette.primary
-                          : "transparent",
-                      color:
-                        selectedPalette === palette ? "#fff" : palette.primary,
-                      "&:hover": {
-                        backgroundColor: palette.primary,
-                        color: "#fff",
-                      },
-                    }}
-                  >
-                    Thème {index + 1}
-                  </Button>
-                </Grid>
-              ))}
-            </Grid>
-
-            {/* Save button - disabled until required fields are filled */}
-            <Button
-              variant="contained"
+            <TextField
               fullWidth
+              label="Site web"
+              value={formData.website}
+              onChange={handleChange("website")}
+              margin="normal"
+              placeholder="Ex: www.monsite.fr"
+            />
+
+            {/* Logo Upload */}
+            <Box sx={{ mt: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                Logo (optionnel)
+              </Typography>
+
+              {!formData.logo ? (
+                <Button
+                  variant="outlined"
+                  component="label"
+                  fullWidth
+                  startIcon={<CloudUploadIcon />}
+                  sx={{ py: 2 }}
+                >
+                  Télécharger un logo
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    hidden
+                    accept="image/*"
+                    onChange={handleLogoUpload}
+                  />
+                </Button>
+              ) : (
+                <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                  <Box
+                    component="img"
+                    src={formData.logo}
+                    alt="Logo preview"
+                    sx={{
+                      width: 60,
+                      height: 60,
+                      objectFit: "contain",
+                      border: "1px solid #ddd",
+                      borderRadius: 1,
+                      p: 1,
+                    }}
+                  />
+                  <Button
+                    variant="outlined"
+                    color="error"
+                    size="small"
+                    onClick={handleRemoveLogo}
+                  >
+                    Supprimer
+                  </Button>
+                </Box>
+              )}
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+                sx={{ mt: 1 }}
+              >
+                Format: PNG, JPG (max 2MB)
+              </Typography>
+            </Box>
+
+            {/* Layout Selection */}
+            <Box sx={{ mt: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                Format de carte
+              </Typography>
+              <ToggleButtonGroup
+                value={formData.layout}
+                exclusive
+                onChange={handleLayoutChange}
+                fullWidth
+              >
+                <ToggleButton value="horizontal">
+                  <CreditCardIcon sx={{ mr: 1 }} />
+                  Horizontal
+                </ToggleButton>
+                <ToggleButton value="vertical">
+                  <ViewAgendaIcon sx={{ mr: 1 }} />
+                  Vertical
+                </ToggleButton>
+              </ToggleButtonGroup>
+            </Box>
+
+            {/* Theme Selection */}
+            <Typography variant="h6" sx={{ mt: 3, mb: 2 }}>
+              Couleur du texte
+            </Typography>
+
+            <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              {themes.map((theme) => (
+                <Button
+                  key={theme.id}
+                  variant={
+                    formData.theme === theme.id ? "contained" : "outlined"
+                  }
+                  onClick={() => handleThemeChange(theme.id)}
+                  sx={{
+                    bgcolor:
+                      formData.theme === theme.id ? theme.color : "transparent",
+                    color: formData.theme === theme.id ? "#fff" : theme.color,
+                    borderColor: theme.color,
+                    "&:hover": {
+                      bgcolor: theme.color,
+                      color: "#fff",
+                    },
+                  }}
+                >
+                  {theme.name}
+                </Button>
+              ))}
+            </Box>
+
+            <Button
+              fullWidth
+              variant="contained"
               size="large"
-              disabled={!cardData.name || !cardData.email}
-              onClick={handleSave}
+              onClick={handleSaveClick}
+              sx={{ mt: 3 }}
+              disabled={!formData.name || !formData.email}
             >
-              Sauvegarder la carte
+              TÉLÉCHARGER MA CARTE
             </Button>
           </Paper>
         </Grid>
 
-        {/* @section Preview Section - Right column with live card preview */}
+        {/* Preview Section */}
         <Grid item xs={12} md={6}>
           <Paper sx={{ p: 3 }}>
             <Typography variant="h6" gutterBottom>
               Aperçu temps réel
             </Typography>
 
-            {/* Card preview container with centered alignment */}
-            <Box sx={{ display: "flex", justifyContent: "center" }}>
-              {/*
-               * @component ClassicTemplate
-               * @brief Renders the business card with current data and selected colors
-               * @param {CardData} data - Card information (name, title, email, phone)
-               * @param {Colors} colors - Selected color palette
-               */}
-              <ClassicTemplate data={cardData} colors={selectedPalette} />
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <Box
+                ref={cardPreviewRef}
+                sx={{
+                  bgcolor: "#ffffff",
+                  border: "2px solid #e0e0e0",
+                  borderRadius: 2,
+                  p: 3,
+                  width: formData.layout === "horizontal" ? 340 : 220,
+                  height: formData.layout === "horizontal" ? 220 : 340,
+                  display: "flex",
+                  flexDirection:
+                    formData.layout === "horizontal" ? "row" : "column",
+                  justifyContent: "center",
+                  alignItems:
+                    formData.layout === "horizontal" ? "flex-start" : "center",
+                  position: "relative",
+                  overflow: "hidden",
+                  gap: 2,
+                  boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+                }}
+              >
+                {/* Logo (if uploaded) */}
+                {formData.logo && (
+                  <Box
+                    component="img"
+                    src={formData.logo}
+                    alt="Logo"
+                    sx={{
+                      width: formData.layout === "horizontal" ? 70 : 80,
+                      height: formData.layout === "horizontal" ? 70 : 80,
+                      objectFit: "contain",
+                      flexShrink: 0,
+                    }}
+                  />
+                )}
+
+                {/* Card content */}
+                <Box
+                  sx={{
+                    flex: 1,
+                    textAlign:
+                      formData.layout === "vertical" ? "center" : "left",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Typography
+                    variant={formData.layout === "horizontal" ? "h5" : "h6"}
+                    fontWeight="bold"
+                    sx={{ color: selectedTheme.color }}
+                  >
+                    {formData.name || "Votre Nom"}
+                  </Typography>
+                  <Typography
+                    variant="body1"
+                    sx={{
+                      mt: 0.5,
+                      color: selectedTheme.color,
+                      fontWeight: 500,
+                    }}
+                  >
+                    {formData.title || "Votre Fonction"}
+                  </Typography>
+
+                  <Box sx={{ mt: 2 }}>
+                    <Typography variant="body2" sx={{ mb: 0.3, color: "#333" }}>
+                      📧 {formData.email || "email@exemple.fr"}
+                    </Typography>
+                    <Typography variant="body2" sx={{ mb: 0.3, color: "#333" }}>
+                      📱 {formData.phone || "+33 6 12 34 56 78"}
+                    </Typography>
+                    {formData.website && (
+                      <Typography variant="body2" sx={{ color: "#333" }}>
+                        🌐 {formData.website}
+                      </Typography>
+                    )}
+                  </Box>
+                </Box>
+
+                {/* HelloCard branding */}
+                <Box
+                  sx={{
+                    position: "absolute",
+                    bottom: 8,
+                    right: 10,
+                    opacity: 0.5,
+                  }}
+                >
+                  <Typography
+                    variant="caption"
+                    sx={{ color: selectedTheme.color, fontWeight: "bold" }}
+                  >
+                    🎴 HelloCard
+                  </Typography>
+                </Box>
+              </Box>
             </Box>
+
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              display="block"
+              sx={{ mt: 2, textAlign: "center" }}
+            >
+              💡 Format:{" "}
+              {formData.layout === "horizontal"
+                ? "Horizontal (85x55mm)"
+                : "Vertical (55x85mm)"}
+            </Typography>
           </Paper>
         </Grid>
       </Grid>
+
+      {/* Consent Dialog */}
+      <Dialog open={openLeadDialog} maxWidth="sm" fullWidth>
+        <DialogTitle>📥 Télécharger votre carte de visite</DialogTitle>
+        <DialogContent>
+          {saveSuccess ? (
+            <Alert severity="success" sx={{ mb: 2 }}>
+              ✅ Votre carte a été générée avec succès !
+            </Alert>
+          ) : (
+            <>
+              <Typography variant="body1" paragraph>
+                Pour télécharger votre carte de visite en PDF, nous avons besoin
+                de votre consentement.
+              </Typography>
+
+              <Typography variant="body2" color="text.secondary" paragraph>
+                Nous utilisons vos données uniquement pour améliorer nos
+                services et vous proposer des offres personnalisées. Vous pouvez
+                retirer votre consentement à tout moment.
+              </Typography>
+
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={marketingConsent}
+                    onChange={(e) => setMarketingConsent(e.target.checked)}
+                    color="primary"
+                  />
+                }
+                label={
+                  <Typography variant="body2">
+                    J'accepte de recevoir des communications marketing de la
+                    part de HelloCard en échange du téléchargement gratuit de ma
+                    carte de visite. *
+                  </Typography>
+                }
+              />
+
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+                sx={{ mt: 2 }}
+              >
+                * Conservation des données : 3 ans maximum conformément au RGPD.
+                Vous disposez d'un droit d'accès, de rectification et de
+                suppression de vos données.
+              </Typography>
+            </>
+          )}
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button
+            onClick={() => setOpenLeadDialog(false)}
+            color="inherit"
+            disabled={isGeneratingPDF}
+          >
+            Annuler
+          </Button>
+          <Button
+            onClick={handleDownloadWithConsent}
+            variant="contained"
+            disabled={!marketingConsent || saveSuccess || isGeneratingPDF}
+            color="primary"
+            startIcon={isGeneratingPDF && <CircularProgress size={20} />}
+          >
+            {isGeneratingPDF
+              ? "Génération..."
+              : saveSuccess
+              ? "Téléchargé !"
+              : "Télécharger le PDF"}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Container>
   );
 }
