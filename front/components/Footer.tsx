@@ -125,11 +125,11 @@ export default function Footer() {
           {/* Contact */}
           <Typography variant="body2" color="text.secondary">
             <MuiLink
-              href="mailto:contact@hellocard.fr"
+              href="mailto:contact@hellocard.ecographiste.fr"
               underline="hover"
               color="inherit"
             >
-              contact@hellocard.fr
+              contact@hellocard.ecographiste.fr
             </MuiLink>
           </Typography>
         </Box>

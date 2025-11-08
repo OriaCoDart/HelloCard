@@ -294,7 +294,7 @@ export default function PolitiqueCookiesPage() {
             </li>
             <li>
               <strong>Contact :</strong>{" "}
-              <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+              <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
             </li>
           </ul>
         </Typography>

@@ -400,7 +400,7 @@ export default function PolitiqueConfidentialitePage() {
           <ul>
             <li>
               Email :{" "}
-              <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+              <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
             </li>
             <li>Depuis votre compte : Paramètres → Confidentialité</li>
           </ul>
@@ -442,7 +442,7 @@ export default function PolitiqueConfidentialitePage() {
           Si vous êtes parent ou tuteur légal et que vous découvrez que votre
           enfant nous a fourni des données personnelles, contactez-nous
           immédiatement à{" "}
-          <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>. Nous
+          <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>. Nous
           supprimerons ces données dans les plus brefs délais.
         </Typography>
       </Paper>
@@ -486,7 +486,7 @@ export default function PolitiqueConfidentialitePage() {
             <strong>Responsable du traitement :</strong> Oriane Barreau
             <br />
             <strong>Email :</strong>{" "}
-            <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+            <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
             <br />
             <strong>Site web :</strong>{" "}
             <a href="https://hellocard.ecographiste.fr">

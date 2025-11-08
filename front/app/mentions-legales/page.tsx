@@ -48,7 +48,7 @@ export default function MentionsLegalesPage() {
           <br />
           Siège social : France
           <br />
-          Email : <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+          Email : <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
           <br />
           Site web :{" "}
           <a href="https://hellocard.ecographiste.fr">
@@ -66,7 +66,7 @@ export default function MentionsLegalesPage() {
         <Typography variant="body1" paragraph>
           <strong>Oriane Barreau</strong>
           <br />
-          Email : <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+          Email : <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
         </Typography>
       </Paper>
 
@@ -126,7 +126,7 @@ export default function MentionsLegalesPage() {
             Organisme de formation : AFPA
             <br />
             Email :{" "}
-            <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+            <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
           </Typography>
         </Box>
       </Paper>
@@ -279,7 +279,7 @@ export default function MentionsLegalesPage() {
         <Box sx={{ pl: 2 }}>
           <Typography variant="body1">
             Email :{" "}
-            <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+            <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
             <br />
             Site web :{" "}
             <a href="https://hellocard.ecographiste.fr">

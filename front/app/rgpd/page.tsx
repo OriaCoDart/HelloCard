@@ -47,7 +47,9 @@ export default function RGPDPage() {
             Représentée par : Oriane Barreau
             <br />
             Email :{" "}
-            <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+            <a href="mailto:contact@hellocard.ecographiste.fr">
+              contact@hellocard.ecographiste.fr
+            </a>
             <br />
             Siège social : France
             <br />
@@ -193,7 +195,7 @@ export default function RGPDPage() {
         <Typography variant="body2" component="div" sx={{ pl: 2 }}>
           <ul>
             <li>Via votre espace personnel : bouton "Supprimer mon compte"</li>
-            <li>Par email à : contact@hellocard.fr</li>
+            <li>Par email à : contact@hellocard.ecographiste.fr</li>
             <li>Suppression effective sous 30 jours ouvrés</li>
             <li>
               <strong>Exception :</strong> Les factures sont conservées 10 ans
@@ -443,7 +445,7 @@ export default function RGPDPage() {
             <ul>
               <li>
                 <strong>Par email :</strong>{" "}
-                <a href="mailto:contact@hellocard.fr">contact@hellocard.fr</a>
+                <a href="mailto:contact@hellocard.ecographiste.fr">contact@hellocard.ecographiste.fr</a>
               </li>
               <li>
                 <strong>Via votre compte :</strong> Paramètres → Confidentialité
