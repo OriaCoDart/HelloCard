@@ -360,6 +360,7 @@ VALUES
 /**
  * @brief Insert admin account
  * @note Default password: admin123 (change immediately after deployment)
+ * Inscrite il y a 2 mois (10 septembre 2025)
  */
 INSERT INTO
     user_account (
@@ -370,7 +371,9 @@ INSERT INTO
         gdpr_consent,
         email_verified,
         is_active,
-        id_role
+        id_role,
+        created_at,
+        updated_at
     )
 VALUES
     (
@@ -381,11 +384,15 @@ VALUES
         1,
         1,
         1,
-        1
+        1,
+        '2025-09-10 10:30:00',
+        '2025-09-10 10:30:00'
     );
 
 /**
- * @brief Insert test user accounts
+ * @brief Insert test user accounts with realistic staggered dates
+ * Jean Dupont: inscrit il y a 1 mois (5 octobre 2025)
+ * Alice Martin: inscrite il y a 3 semaines (20 octobre 2025)
  */
 INSERT INTO
     user_account (
@@ -395,7 +402,9 @@ INSERT INTO
         password,
         gdpr_consent,
         email_verified,
-        id_role
+        id_role,
+        created_at,
+        updated_at
     )
 VALUES
     (
@@ -405,7 +414,9 @@ VALUES
         '$2y$10$YPemHc6qhLZfYj3pLKx4iewXW5wJ5.N1bFzD.ufVLfJaYx3KGGvdG',
         1,
         1,
-        2
+        2,
+        '2025-10-05 14:20:00',
+        '2025-10-05 14:20:00'
     ),
     (
         'Alice',
@@ -414,8 +425,29 @@ VALUES
         '$2y$10$YPemHc6qhLZfYj3pLKx4iewXW5wJ5.N1bFzD.ufVLfJaYx3KGGvdG',
         1,
         1,
-        2
+        2,
+        '2025-10-20 09:15:00',
+        '2025-10-20 09:15:00'
     );
+
+(
+    'Jean',
+    'Dupont',
+    'jean@example.com',
+    '$2y$10$YPemHc6qhLZfYj3pLKx4iewXW5wJ5.N1bFzD.ufVLfJaYx3KGGvdG',
+    1,
+    1,
+    2
+),
+(
+    'Alice',
+    'Martin',
+    'alice@example.com',
+    '$2y$10$YPemHc6qhLZfYj3pLKx4iewXW5wJ5.N1bFzD.ufVLfJaYx3KGGvdG',
+    1,
+    1,
+    2
+);
 
 /**
  * @brief Insert test addresses
