@@ -221,7 +221,7 @@ class CardController
                     ua.last_name
                 FROM business_card bc
                 LEFT JOIN user_account ua ON bc.id_user = ua.id_user
-                WHERE bc.status = 'published'
+WHERE bc.status IN ('saved', 'published')
                 ORDER BY bc.created_at DESC
             ");
 
