@@ -1,85 +1,109 @@
 <?php
-
 /**
- * @file database.php
- * @brief Database connection configuration for HelloCard
- * @details Centralizes database connection using PDO with prepared statements
- * @author HelloCard Team
- * @version 1.0
+ * @file Database.php
+ * @brief Database connection management using Singleton pattern
+ * @author Oriane Barreau
+ * @date 2025-11-09
+ * 
+ * @details
+ * Implements Singleton pattern for database connection management.
+ * Uses PDO with prepared statements for security.
+ * Connection parameters are loaded from environment variables.
  */
 
-/**
- * @class Database
- * @brief Handles database connection to MySQL via PDO
- * @details Provides secure connection with UTF-8 support and exception handling
- */
-class Database
-{
-
-    // Database credentials for o2switch hosting
-    /** @var string Database host */
-    private $host = "localhost";
-
-    /** @var string Database name on o2switch */
-    private $database_name = "baor1819_hellocard";
-
-    /** @var string MySQL username */
-    private $username = "baor1819_hc_m4ster";
-
-    /** @var string MySQL password - KEEP SECRET, never commit to Git */
-    private $password = "monJoJodam<31!109";
-
-    /** @var string Character encoding */
-    private $charset = "utf8mb4";
-
-    /** @var PDO|null Database connection object */
-    public $conn;
-
+class Database {
     /**
-     * @brief Establishes connection to MySQL database
-     * @details Uses PDO with prepared statements for security against SQL injection
-     * @return PDO|null Returns PDO connection object or null on failure
-     * @throws PDOException if connection fails
+     * @var Database|null Singleton instance
      */
-    public function getConnection()
-    {
-
-        // Reset connection
-        $this->conn = null;
-
-        try {
-            // Create DSN (Data Source Name)
-            $dsn = "mysql:host=" . $this->host .
-                ";dbname=" . $this->database_name .
-                ";charset=" . $this->charset;
-
-            // PDO options for security and performance
-            $options = [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,    // Throw exceptions on errors
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Return associative arrays
-                PDO::ATTR_EMULATE_PREPARES => false               // Use real prepared statements
-            ];
-
-            // Create PDO connection
-            $this->conn = new PDO($dsn, $this->username, $this->password, $options);
-        } catch (PDOException $exception) {
-            // Log error for debugging (not shown to users)
-            error_log("Database connection error: " . $exception->getMessage());
-
-            // Return null on failure
-            return null;
-        }
-
-        return $this->conn;
+    private static $instance = null;
+    
+    /**
+     * @var PDO Database connection object
+     */
+    private $connection;
+    
+    /**
+     * @var string Database host
+     */
+    private $host;
+    
+    /**
+     * @var string Database name
+     */
+    private $dbname;
+    
+    /**
+     * @var string Database username
+     */
+    private $username;
+    
+    /**
+     * @var string Database password
+     */
+    private $password;
+    
+    /**
+     * @brief Private constructor to prevent direct instantiation
+     * @details Loads configuration from environment and establishes connection
+     */
+    private function __construct() {
+        $this->host = $_ENV['DB_HOST'] ?? 'localhost';
+        $this->dbname = $_ENV['DB_NAME'] ?? 'baor1819_hellocard';
+        $this->username = $_ENV['DB_USER'] ?? 'baor1819_hellocard';
+        $this->password = $_ENV['DB_PASSWORD'] ?? '';
+        
+        $this->connect();
     }
-
+    
     /**
-     * @brief Tests if database connection is successful
-     * @return bool True if connection works, false otherwise
+     * @brief Get singleton instance
+     * @return Database The singleton instance
      */
-    public function testConnection()
-    {
-        $conn = $this->getConnection();
-        return $conn !== null;
+    public static function getInstance() {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+    
+    /**
+     * @brief Establish database connection
+     * @throws Exception If connection fails
+     */
+    private function connect() {
+        try {
+            $dsn = "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4";
+            $options = [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                PDO::ATTR_PERSISTENT => false
+            ];
+            
+            $this->connection = new PDO($dsn, $this->username, $this->password, $options);
+        } catch (PDOException $e) {
+            error_log("Database connection failed: " . $e->getMessage());
+            throw new Exception("Database connection error");
+        }
+    }
+    
+    /**
+     * @brief Get PDO connection object
+     * @return PDO The database connection
+     */
+    public function getConnection() {
+        return $this->connection;
+    }
+    
+    /**
+     * @brief Prevent cloning of singleton instance
+     */
+    private function __clone() {}
+    
+    /**
+     * @brief Prevent unserialization of singleton instance
+     */
+    public function __wakeup() {
+        throw new Exception("Cannot unserialize singleton");
     }
 }

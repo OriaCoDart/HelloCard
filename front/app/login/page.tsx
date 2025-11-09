@@ -43,7 +43,7 @@ export default function LoginPage() {
 
     try {
       const response = await fetch(
-        "https://hellocard.ecographiste.fr/back/api/auth/login.php",
+        "https://hellocard.ecographiste.fr/api/login",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

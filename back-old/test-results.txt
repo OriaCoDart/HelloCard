@@ -1,0 +1,10 @@
+PHPUnit 12.4.1 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.6
+Configuration: /Users/ririb/Desktop/HelloCard/back/phpunit.xml
+
+..................                                                18 / 18 (100%)
+
+Time: 00:00.591, Memory: 14.00 MB
+
+OK (18 tests, 38 assertions)

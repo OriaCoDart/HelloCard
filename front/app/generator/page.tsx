@@ -1,5 +1,6 @@
 "use client";
 
+import LogoUploader from "../../components/LogoUploader";
 import { useState, useRef } from "react";
 import {
   Container,
@@ -20,7 +21,6 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@mui/material";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import ViewAgendaIcon from "@mui/icons-material/ViewAgenda";
 import jsPDF from "jspdf";
@@ -64,7 +64,6 @@ export default function GeneratorPage() {
 
   // Reference to card preview for PDF generation
   const cardPreviewRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Available color themes
   const themes = [
@@ -107,40 +106,11 @@ export default function GeneratorPage() {
   };
 
   /**
-   * Handle logo upload
+   * Handle logo change from LogoUploader component
+   * @param {string} logoBase64 - Logo in base64 format (ready for PDF)
    */
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    // Check file type
-    if (!file.type.startsWith("image/")) {
-      alert("Veuillez sélectionner une image (PNG, JPG, etc.)");
-      return;
-    }
-
-    // Check file size (max 2MB)
-    if (file.size > 2 * 1024 * 1024) {
-      alert("L'image est trop volumineuse (max 2MB)");
-      return;
-    }
-
-    // Convert to base64
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setFormData({ ...formData, logo: reader.result as string });
-    };
-    reader.readAsDataURL(file);
-  };
-
-  /**
-   * Remove uploaded logo
-   */
-  const handleRemoveLogo = () => {
-    setFormData({ ...formData, logo: "" });
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
+  const handleLogoChange = (logoBase64: string) => {
+    setFormData({ ...formData, logo: logoBase64 });
   };
 
   /**
@@ -163,12 +133,25 @@ export default function GeneratorPage() {
     setIsGeneratingPDF(true);
 
     try {
+      // Wait for all images (especially logo) to load
+      const images = cardPreviewRef.current.querySelectorAll("img");
+      await Promise.all(
+        Array.from(images).map((img) => {
+          if (img.complete) return Promise.resolve();
+          return new Promise((resolve) => {
+            img.onload = resolve;
+            img.onerror = resolve;
+          });
+        })
+      );
+
       // Capture card preview as image with high quality
       const canvas = await html2canvas(cardPreviewRef.current, {
         scale: 3,
         backgroundColor: "#ffffff",
         logging: false,
         useCORS: true,
+        allowTaint: true,
       });
 
       // Create PDF with correct dimensions (business card format)
@@ -316,62 +299,16 @@ export default function GeneratorPage() {
               placeholder="Ex: www.monsite.fr"
             />
 
-            {/* Logo Upload */}
+            {/* Logo Upload - Using LogoUploader Component */}
             <Box sx={{ mt: 3 }}>
               <Typography variant="h6" gutterBottom>
                 Logo (optionnel)
               </Typography>
 
-              {!formData.logo ? (
-                <Button
-                  variant="outlined"
-                  component="label"
-                  fullWidth
-                  startIcon={<CloudUploadIcon />}
-                  sx={{ py: 2 }}
-                >
-                  Télécharger un logo
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    hidden
-                    accept="image/*"
-                    onChange={handleLogoUpload}
-                  />
-                </Button>
-              ) : (
-                <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                  <Box
-                    component="img"
-                    src={formData.logo}
-                    alt="Logo preview"
-                    sx={{
-                      width: 60,
-                      height: 60,
-                      objectFit: "contain",
-                      border: "1px solid #ddd",
-                      borderRadius: 1,
-                      p: 1,
-                    }}
-                  />
-                  <Button
-                    variant="outlined"
-                    color="error"
-                    size="small"
-                    onClick={handleRemoveLogo}
-                  >
-                    Supprimer
-                  </Button>
-                </Box>
-              )}
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                display="block"
-                sx={{ mt: 1 }}
-              >
-                Format: PNG, JPG (max 2MB)
-              </Typography>
+              <LogoUploader
+                onLogoChange={handleLogoChange}
+                initialLogo={formData.logo}
+              />
             </Box>
 
             {/* Layout Selection */}

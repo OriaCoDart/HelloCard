@@ -1,136 +1,139 @@
-"use client";
-
-import {
-  Box,
-  Container,
-  Typography,
-  Link as MuiLink,
-  Button,
-} from "@mui/material";
-import Link from "next/link";
-import SettingsIcon from "@mui/icons-material/Settings";
-
 /**
- * Footer component with legal links and cookie management
- * @returns {JSX.Element} Footer component
+ * @file Footer.tsx
+ * @brief Main footer component with legal links and copyright
+ * @author Oriane Barreau
+ * @date 2025-11-09
+ * 
+ * @details
+ * Accessible footer following RGAA guidelines:
+ * - Semantic footer element
+ * - Legal links (required by French law)
+ * - Copyright notice
+ * - High contrast (WCAG AA)
  */
+
+import Link from 'next/link';
+import { Box, Container, Grid, Typography } from '@mui/material';
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  /**
-   * Open cookie settings by clearing consent and reloading page
-   */
-  const handleManageCookies = () => {
-    localStorage.removeItem("cookieConsent");
-    localStorage.removeItem("cookieConsentDate");
-    window.location.reload();
-  };
+  const legalLinks = [
+    { href: '/mentions-legales', label: 'Mentions légales' },
+    { href: '/politique-confidentialite', label: 'Politique de confidentialité' },
+    { href: '/politique-cookies', label: 'Politique des cookies' },
+    { href: '/rgpd', label: 'RGPD' },
+  ];
 
   return (
     <Box
       component="footer"
+      role="contentinfo"
       sx={{
-        py: 3,
-        px: 2,
-        mt: "auto",
-        backgroundColor: (theme) =>
-          theme.palette.mode === "light"
-            ? theme.palette.grey[200]
-            : theme.palette.grey[800],
+        backgroundColor: '#1f2937',
+        color: 'white',
+        py: { xs: 4, md: 6 },
+        mt: 'auto',
+        borderTop: '1px solid #374151'
       }}
     >
       <Container maxWidth="lg">
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 2,
-          }}
-        >
-          {/* Copyright */}
-          <Typography variant="body2" color="text.secondary">
-            © {currentYear} HelloCard - Tous droits réservés
-          </Typography>
-
-          {/* Legal links */}
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: { xs: 1, md: 3 },
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Link href="/mentions-legales" passHref legacyBehavior>
-              <MuiLink
-                underline="hover"
-                color="text.secondary"
-                sx={{ fontSize: "0.875rem" }}
-              >
-                Mentions légales
-              </MuiLink>
-            </Link>
-
-            <Link href="/rgpd" passHref legacyBehavior>
-              <MuiLink
-                underline="hover"
-                color="text.secondary"
-                sx={{ fontSize: "0.875rem" }}
-              >
-                RGPD
-              </MuiLink>
-            </Link>
-
-            <Link href="/politique-cookies" passHref legacyBehavior>
-              <MuiLink
-                underline="hover"
-                color="text.secondary"
-                sx={{ fontSize: "0.875rem" }}
-              >
-                Cookies
-              </MuiLink>
-            </Link>
-
-            <Link href="/politique-confidentialite" passHref legacyBehavior>
-              <MuiLink
-                underline="hover"
-                color="text.secondary"
-                sx={{ fontSize: "0.875rem" }}
-              >
-                Confidentialité
-              </MuiLink>
-            </Link>
-
-            {/* Cookie settings button */}
-            <Button
-              size="small"
-              startIcon={<SettingsIcon />}
-              onClick={handleManageCookies}
-              sx={{
-                fontSize: "0.875rem",
-                textTransform: "none",
-                color: "text.secondary",
-                "&:hover": {
-                  backgroundColor: "action.hover",
-                },
+        <Grid container spacing={4}>
+          {/* About section */}
+          <Grid item xs={12} md={6}>
+            <Typography 
+              variant="h2" 
+              component="h2"
+              sx={{ 
+                fontSize: '18px',
+                fontWeight: 700,
+                mb: 2,
+                color: 'white'
               }}
             >
-              Gérer les cookies
-            </Button>
-          </Box>
-
-          {/* Contact */}
-          <Typography variant="body2" color="text.secondary">
-            <MuiLink
-              href="mailto:contact@hellocard.ecographiste.fr"
-              underline="hover"
-              color="inherit"
+              HelloCard
+            </Typography>
+            <Typography 
+              variant="body2" 
+              sx={{ 
+                color: '#d1d5db',
+                mb: 2,
+                lineHeight: 1.6
+              }}
             >
-              contact@hellocard.ecographiste.fr
-            </MuiLink>
+              Créez vos cartes de visite professionnelles en quelques clics.
+              Simple, rapide et professionnel.
+            </Typography>
+            <Typography 
+              variant="body2" 
+              sx={{ 
+                color: '#9ca3af',
+                fontSize: '14px'
+              }}
+            >
+              © {currentYear} HelloCard. Tous droits réservés.
+            </Typography>
+          </Grid>
+
+          {/* Legal links */}
+          <Grid item xs={12} md={6}>
+            <Typography 
+              variant="h3" 
+              component="h3"
+              sx={{ 
+                fontSize: '16px',
+                fontWeight: 600,
+                mb: 2,
+                color: 'white'
+              }}
+            >
+              Informations légales
+            </Typography>
+            <Box
+              component="nav"
+              role="navigation"
+              aria-label="Navigation légale"
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 1
+              }}
+            >
+              {legalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  style={{
+                    color: '#d1d5db',
+                    textDecoration: 'none',
+                    fontSize: '14px',
+                    transition: 'color 0.2s'
+                  }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </Box>
+          </Grid>
+        </Grid>
+
+        {/* Additional info */}
+        <Box 
+          sx={{ 
+            mt: 4, 
+            pt: 4, 
+            borderTop: '1px solid #374151',
+            textAlign: 'center'
+          }}
+        >
+          <Typography 
+            variant="body2" 
+            sx={{ 
+              color: '#9ca3af',
+              fontSize: '13px'
+            }}
+          >
+            Projet réalisé dans le cadre de la certification DWWM
           </Typography>
         </Box>
       </Container>

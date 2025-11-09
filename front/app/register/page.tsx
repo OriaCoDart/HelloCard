@@ -87,7 +87,7 @@ export default function RegisterPage() {
 
     try {
       const response = await fetch(
-        "https://hellocard.ecographiste.fr/back/api/auth/register.php",
+        "https://hellocard.ecographiste.fr/api/register",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
