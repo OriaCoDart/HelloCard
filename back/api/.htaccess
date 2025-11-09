@@ -1,0 +1,21 @@
+# API Routing - Remove .php extension
+RewriteEngine On
+RewriteBase /api/
+
+# Add .php to requests without extension
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/api/%{REQUEST_URI}.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# CORS headers
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
+
+# Security
+<Files ".env">
+    Require all denied
+</Files>
