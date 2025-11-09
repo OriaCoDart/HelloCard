@@ -69,9 +69,9 @@ class AuthController
                 $data['gdpr_consent'] = true;
             }
 
-            // Set default last_name if missing
-            if (!isset($data['last_name'])) {
-                $data['last_name'] = '';
+            // Set default last_name if missing (use first_name as fallback)
+            if (!isset($data['last_name']) || empty($data['last_name'])) {
+                $data['last_name'] = $data['first_name'];
             }
 
             $errors = Validator::validateRegistration($data);
