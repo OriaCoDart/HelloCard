@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @file register.php
  * @brief User registration endpoint
@@ -50,6 +51,10 @@ if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
 // Hash password
 $hashedPassword = password_hash($data['password'], PASSWORD_BCRYPT, ['cost' => 12]);
 
+// Use username as first_name for simplicity
+$firstName = $data['username'];
+$lastName = isset($data['last_name']) ? $data['last_name'] : '';
+
 try {
     // Connect to database
     $pdo = new PDO(
@@ -58,21 +63,20 @@ try {
         $_ENV['DB_PASS'],
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
-    
-    // Insert user
+
+    // Insert user (gdpr_consent automatically set to 1)
     $stmt = $pdo->prepare("
-        INSERT INTO user_account (email, password, first_name, id_role, gdpr_consent, consent_date, created_at) 
-        VALUES (?, ?, ?, 2, 1, NOW(), NOW())
+        INSERT INTO user_account (email, password, first_name, last_name, id_role, gdpr_consent, consent_date, created_at) 
+        VALUES (?, ?, ?, ?, 2, 1, NOW(), NOW())
     ");
-    
-    $stmt->execute([$data['email'], $hashedPassword, $data['username']]);
-    
+
+    $stmt->execute([$data['email'], $hashedPassword, $firstName, $lastName]);
+
     echo json_encode([
         'success' => true,
         'message' => 'Compte créé avec succès',
         'user_id' => $pdo->lastInsertId()
     ]);
-    
 } catch (PDOException $e) {
     if ($e->getCode() == 23000) {
         http_response_code(409);
