@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['👤_20fonctionnalités_20utilisateur_0',['👤 Fonctionnalités utilisateur',['../index.html#autotoc_md18',1,'']]]
+  ['xml_0',['Read from &lt;span class=&quot;tt&quot;&gt;manifest.xml&lt;/span&gt;',['..//Users/ririb/Desktop/HelloCard/back/vendor/phar-io/manifest/README.md#autotoc_md112',1,'']]]
 ];

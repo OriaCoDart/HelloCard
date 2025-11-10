@@ -1,4 +1,25 @@
 var searchData=
 [
-  ['⚙️_20functional_20specifications_0',['⚙️ Functional Specifications',['..//Users/ririb/Desktop/HelloCard/docs/04_Functional_Specs/README.md#autotoc_md41',1,'']]]
+  ['table_20of_20contents_0',['Table of Contents',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md72',1,'']]],
+  ['technique_1',['🛠️ Stack technique',['../index.html#autotoc_md5',1,'']]],
+  ['template_2',['php-text-template',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpunit/php-text-template/README.md#autotoc_md286',1,'']]],
+  ['temporary_20ban_3',['3. Temporary Ban',['../md_back_2vendor_2egulias_2email-validator_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md68',1,'']]],
+  ['test_4',['4. Test',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md41',1,'']]],
+  ['test_20coverage_5',['Test Coverage',['../_validation_test_8php.html#test_coverage',1,'']]],
+  ['test_20list_6',['Test List',['../test.html',1,'']]],
+  ['testing_7',['Testing',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md48',1,'']]],
+  ['tests_8',['Tests',['../md_back_2vendor_2phpunit_2phpunit_2_d_e_p_r_e_c_a_t_i_o_n_s.html#autotoc_md360',1,'Running Tests'],['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md95',1,'Tests'],['..//Users/ririb/Desktop/HelloCard/back/vendor/phpmailer/phpmailer/README.md#autotoc_md157',1,'Tests'],['../md_back_2vendor_2phpunit_2phpunit_2_d_e_p_r_e_c_a_t_i_o_n_s.html#autotoc_md357',1,'Writing Tests']]],
+  ['text_20template_9',['php-text-template',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpunit/php-text-template/README.md#autotoc_md286',1,'']]],
+  ['timer_10',['phpunit/php-timer',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpunit/php-timer/README.md#autotoc_md335',1,'']]],
+  ['timing_11',['Basic Timing',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpunit/php-timer/README.md#autotoc_md338',1,'']]],
+  ['to_202_200_200_12',['Upgrade to 2.0.0',['../md_back_2vendor_2doctrine_2lexer_2_u_p_g_r_a_d_e.html#autotoc_md55',1,'']]],
+  ['to_203_200_200_13',['Upgrade to 3.0.0',['../md_back_2vendor_2doctrine_2lexer_2_u_p_g_r_a_d_e.html#autotoc_md54',1,'']]],
+  ['to_20phpmailer_14',['Security notices relating to PHPMailer',['../md_back_2vendor_2phpmailer_2phpmailer_2_s_e_c_u_r_i_t_y.html',1,'']]],
+  ['todo_20list_15',['Todo List',['../todo.html',1,'']]],
+  ['tokenizer_16',['Tokenizer',['..//Users/ririb/Desktop/HelloCard/back/vendor/theseer/tokenizer/README.md#autotoc_md939',1,'']]],
+  ['transfer_20class_20for_20php_17',['PHPMailer – A full-featured email creation and transfer class for PHP',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpmailer/phpmailer/README.md#autotoc_md146',1,'']]],
+  ['type_18',['Type',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md83',1,'']]],
+  ['type_19',['sebastian/type',['..//Users/ririb/Desktop/HelloCard/back/vendor/sebastian/type/README.md#autotoc_md883',1,'']]],
+  ['type_20filter_20',['type filter',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md91',1,'<span class="tt">ReplaceFilter</span> (type filter)'],['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md92',1,'<span class="tt">ShallowCopyFilter</span> (type filter)']]],
+  ['types_21',['Data Types',['..//Users/ririb/Desktop/HelloCard/back/vendor/sebastian/exporter/README.md#autotoc_md649',1,'']]]
 ];

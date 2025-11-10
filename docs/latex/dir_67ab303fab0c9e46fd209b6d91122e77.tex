@@ -1,11 +1,239 @@
 \doxysection{back Directory Reference}
 \hypertarget{dir_67ab303fab0c9e46fd209b6d91122e77}{}\label{dir_67ab303fab0c9e46fd209b6d91122e77}\index{back Directory Reference@{back Directory Reference}}
+\doxysubsubsection*{Directories}
+\begin{DoxyCompactItemize}
+\item 
+directory \mbox{\hyperlink{dir_f75fd7c4972d687ecc998adbc0aad1d3}{api}}
+\item 
+directory \mbox{\hyperlink{dir_c6fd51da3ca7a484e71bfad94a895937}{app}}
+\item 
+directory \mbox{\hyperlink{dir_ec6748244428fbea73ccb03ac4813ab1}{config}}
+\item 
+directory \mbox{\hyperlink{dir_58a0c37f59180023e9f48f5031dbafde}{controllers}}
+\item 
+directory \mbox{\hyperlink{dir_3467f3bbac6db419e7d557b5bc082c7d}{models}}
+\item 
+directory \mbox{\hyperlink{dir_b9943214c5b9eaccde27cc98f3966280}{tests}}
+\item 
+directory \mbox{\hyperlink{dir_669ff61a98ff9aac3b80b40911b65595}{utils}}
+\item 
+directory \mbox{\hyperlink{dir_326f73ffa61ab4d71b69bad3366dc4aa}{vendor}}
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Files}
 \begin{DoxyCompactItemize}
 \item 
-file \mbox{\hyperlink{config_8example_8php}{config.\+example.\+php}}
-\begin{DoxyCompactList}\small\item\em Example configuration file for database connection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+file \mbox{\hyperlink{admin_8php}{admin.\+php}}
+\item 
+file \mbox{\hyperlink{index_8php}{index.\+php}}
+\begin{DoxyCompactList}\small\item\em API entry point for Hello\+Card backend. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-\hypertarget{README.md_autotoc_md74}{}\doxysubsection{\texorpdfstring{Backend code for Hello\+Card}{Backend code for Hello\+Card}}\label{README.md_autotoc_md74}
+\hypertarget{README.md_autotoc_md29}{}\doxysubsection{\texorpdfstring{Hello\+Card Backend API}{Hello\+Card Backend API}}\label{README.md_autotoc_md29}
+{\bfseries{Author\+:}} Oriane Barreau ~\newline
+ {\bfseries{Project\+:}} DWWM Certification ~\newline
+ {\bfseries{Date\+:}} November 2025\hypertarget{README.md_autotoc_md30}{}\doxysubsection{\texorpdfstring{🎯 Overview}{🎯 Overview}}\label{README.md_autotoc_md30}
+Professional PHP backend API for Hello\+Card business card generator. ~\newline
+ Implements MVC architecture with RESTful API design.\hypertarget{README.md_autotoc_md31}{}\doxysubsection{\texorpdfstring{🏗️ Architecture}{🏗️ Architecture}}\label{README.md_autotoc_md31}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{backend/}
+\DoxyCodeLine{├──\ index.php\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Entry\ point}
+\DoxyCodeLine{├──\ .htaccess\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ URL\ rewriting\ \&\ security}
+\DoxyCodeLine{├──\ .env\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Configuration\ (create\ from\ .env.example)}
+\DoxyCodeLine{├──\ config/}
+\DoxyCodeLine{│\ \ \ ├──\ Database.php\ \ \ \ \ \ \ \ \ \ \#\ Singleton\ DB\ connection}
+\DoxyCodeLine{│\ \ \ ├──\ SessionConfig.php\ \ \ \ \ \#\ Secure\ session\ management}
+\DoxyCodeLine{│\ \ \ ├──\ Cors.php\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ CORS\ headers}
+\DoxyCodeLine{│\ \ \ └──\ Router.php\ \ \ \ \ \ \ \ \ \ \ \ \#\ API\ routing}
+\DoxyCodeLine{├──\ controllers/}
+\DoxyCodeLine{│\ \ \ ├──\ AuthController.php\ \ \ \ \#\ Authentication\ logic}
+\DoxyCodeLine{│\ \ \ └──\ CardController.php\ \ \ \ \#\ Business\ card\ CRUD}
+\DoxyCodeLine{├──\ models/}
+\DoxyCodeLine{│\ \ \ ├──\ User.php\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ User\ data\ access}
+\DoxyCodeLine{│\ \ \ └──\ Card.php\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Card\ data\ access}
+\DoxyCodeLine{└──\ utils/}
+\DoxyCodeLine{\ \ \ \ ├──\ Response.php\ \ \ \ \ \ \ \ \ \ \#\ JSON\ response\ formatting}
+\DoxyCodeLine{\ \ \ \ └──\ Validator.php\ \ \ \ \ \ \ \ \ \#\ Input\ validation}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md32}{}\doxysubsection{\texorpdfstring{🔐 Security Features}{🔐 Security Features}}\label{README.md_autotoc_md32}
+
+\begin{DoxyItemize}
+\item ✅ {\bfseries{Password Hashing\+:}} Bcrypt with cost factor 12
+\item ✅ {\bfseries{SQL Injection Prevention\+:}} PDO prepared statements
+\item ✅ {\bfseries{XSS Prevention\+:}} Input sanitization
+\item ✅ {\bfseries{CSRF Protection\+:}} Token-\/based validation
+\item ✅ {\bfseries{Session Security\+:}} Http\+Only, Secure, Same\+Site cookies
+\item ✅ {\bfseries{HTTPS Only\+:}} Automatic redirection
+\item ✅ {\bfseries{Rate Limiting\+:}} Login attempt tracking (planned)
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md33}{}\doxysubsection{\texorpdfstring{📊 Database Schema}{📊 Database Schema}}\label{README.md_autotoc_md33}
+{\bfseries{Tables\+:}} 12 tables with foreign key constraints
+
+{\bfseries{Main entities\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily user\+\_\+account} -\/ \doxylink{class_user}{User} accounts with roles
+\item {\ttfamily business\+\_\+card} -\/ Business cards with templates
+\item {\ttfamily orders} -\/ \doxylink{class_card}{Card} orders
+\item {\ttfamily invoices} -\/ Generated invoices
+\item {\ttfamily template} -\/ \doxylink{class_card}{Card} design templates
+\item {\ttfamily address} -\/ \doxylink{class_user}{User} addresses
+\item {\ttfamily logs} -\/ Activity tracking
+\item {\ttfamily login\+\_\+attempts} -\/ Security monitoring
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md34}{}\doxysubsection{\texorpdfstring{🔌 API Endpoints}{🔌 API Endpoints}}\label{README.md_autotoc_md34}
+\hypertarget{README.md_autotoc_md35}{}\doxysubsubsection{\texorpdfstring{Authentication}{Authentication}}\label{README.md_autotoc_md35}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{POST\ \ \ /api/register\ \ \ \ \ \ \ \ Register\ new\ user}
+\DoxyCodeLine{POST\ \ \ /api/login\ \ \ \ \ \ \ \ \ \ \ User\ login}
+\DoxyCodeLine{POST\ \ \ /api/logout\ \ \ \ \ \ \ \ \ \ User\ logout}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md36}{}\doxysubsubsection{\texorpdfstring{Business Cards}{Business Cards}}\label{README.md_autotoc_md36}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{GET\ \ \ \ /api/cards/my-\/cards\ \ Get\ user's\ cards}
+\DoxyCodeLine{GET\ \ \ \ /api/cards/:id\ \ \ \ \ \ \ Get\ specific\ card}
+\DoxyCodeLine{POST\ \ \ /api/cards/create\ \ \ \ Create\ new\ card}
+\DoxyCodeLine{PUT\ \ \ \ /api/cards/:id\ \ \ \ \ \ \ Update\ card}
+\DoxyCodeLine{DELETE\ /api/cards/:id\ \ \ \ \ \ \ Delete\ card}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md37}{}\doxysubsection{\texorpdfstring{🚀 Installation}{🚀 Installation}}\label{README.md_autotoc_md37}
+\hypertarget{README.md_autotoc_md38}{}\doxysubsubsection{\texorpdfstring{1. Database Setup}{1. Database Setup}}\label{README.md_autotoc_md38}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ Import\ SQL\ schema}}
+\DoxyCodeLine{mysql\ -\/u\ baor1819\_hellocard\ -\/p\ baor1819\_hellocard\ <\ hellocard.\textcolor{keyword}{sql}}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md39}{}\doxysubsubsection{\texorpdfstring{2. Configuration}{2. Configuration}}\label{README.md_autotoc_md39}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Create\ environment\ file}
+\DoxyCodeLine{cp\ .env.example\ .env}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Edit\ with\ your\ credentials}
+\DoxyCodeLine{nano\ .env}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md40}{}\doxysubsubsection{\texorpdfstring{3. File Upload}{3. File Upload}}\label{README.md_autotoc_md40}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Upload\ entire\ backend/\ folder\ to:}
+\DoxyCodeLine{/hellocard.ecographiste.fr/api/}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md41}{}\doxysubsubsection{\texorpdfstring{4. Test}{4. Test}}\label{README.md_autotoc_md41}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Test\ endpoint}
+\DoxyCodeLine{curl\ https://hellocard.ecographiste.fr/api/}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Expected\ response:}
+\DoxyCodeLine{\{"{}success"{}:false,"{}error"{}:"{}Route\ not\ found"{}\}}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md42}{}\doxysubsection{\texorpdfstring{📝 Usage Example}{📝 Usage Example}}\label{README.md_autotoc_md42}
+\hypertarget{README.md_autotoc_md43}{}\doxysubsubsection{\texorpdfstring{Register User}{Register User}}\label{README.md_autotoc_md43}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ -\/X\ POST\ https://hellocard.ecographiste.fr/api/register\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/H\ "{}Content-\/Type:\ application/json"{}\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/d\ '\{}
+\DoxyCodeLine{\ \ \ \ "{}email"{}:\ "{}user@example.com"{},}
+\DoxyCodeLine{\ \ \ \ "{}password"{}:\ "{}SecurePass123"{},}
+\DoxyCodeLine{\ \ \ \ "{}first\_name"{}:\ "{}John"{},}
+\DoxyCodeLine{\ \ \ \ "{}last\_name"{}:\ "{}Doe"{},}
+\DoxyCodeLine{\ \ \ \ "{}gdpr\_consent"{}:\ true}
+\DoxyCodeLine{\ \ \}'}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md44}{}\doxysubsubsection{\texorpdfstring{Login}{Login}}\label{README.md_autotoc_md44}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ -\/X\ POST\ https://hellocard.ecographiste.fr/api/login\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/H\ "{}Content-\/Type:\ application/json"{}\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/c\ cookies.txt\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/d\ '\{}
+\DoxyCodeLine{\ \ \ \ "{}email"{}:\ "{}user@example.com"{},}
+\DoxyCodeLine{\ \ \ \ "{}password"{}:\ "{}SecurePass123"{}}
+\DoxyCodeLine{\ \ \}'}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md45}{}\doxysubsubsection{\texorpdfstring{Create Card}{Create Card}}\label{README.md_autotoc_md45}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ -\/X\ POST\ https://hellocard.ecographiste.fr/api/cards/create\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/H\ "{}Content-\/Type:\ application/json"{}\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/b\ cookies.txt\ \(\backslash\)}
+\DoxyCodeLine{\ \ -\/d\ '\{}
+\DoxyCodeLine{\ \ \ \ "{}card\_name"{}:\ "{}John\ Doe"{},}
+\DoxyCodeLine{\ \ \ \ "{}card\_title"{}:\ "{}Web\ Developer"{},}
+\DoxyCodeLine{\ \ \ \ "{}card\_email"{}:\ "{}john@example.com"{},}
+\DoxyCodeLine{\ \ \ \ "{}card\_phone"{}:\ "{}+33\ 6\ 12\ 34\ 56\ 78"{},}
+\DoxyCodeLine{\ \ \ \ "{}card\_company"{}:\ "{}TechCorp"{},}
+\DoxyCodeLine{\ \ \ \ "{}id\_template"{}:\ 1}
+\DoxyCodeLine{\ \ \}'}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md46}{}\doxysubsection{\texorpdfstring{🛠️ Development}{🛠️ Development}}\label{README.md_autotoc_md46}
+\hypertarget{README.md_autotoc_md47}{}\doxysubsubsection{\texorpdfstring{Code Style}{Code Style}}\label{README.md_autotoc_md47}
+
+\begin{DoxyItemize}
+\item {\bfseries{Commenting\+:}} Doxygen format (English)
+\item {\bfseries{UI Text\+:}} French (user-\/facing)
+\item {\bfseries{Inline Comments\+:}} English (technical documentation)
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md48}{}\doxysubsubsection{\texorpdfstring{Testing}{Testing}}\label{README.md_autotoc_md48}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Test\ database\ connection}
+\DoxyCodeLine{php\ -\/r\ "{}require\ 'config/Database.php';\ Database::getInstance();"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Test\ routing}
+\DoxyCodeLine{php\ -\/S\ localhost:8000\ index.php}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md49}{}\doxysubsection{\texorpdfstring{📚 DWWM Competencies}{📚 DWWM Competencies}}\label{README.md_autotoc_md49}
+This backend demonstrates\+:
+
+
+\begin{DoxyItemize}
+\item {\bfseries{C6\+:}} Data access components (CRUD with PDO)
+\item {\bfseries{C7\+:}} Backend development (MVC, security, API)
+\item {\bfseries{C5\+:}} \doxylink{class_database}{Database} design (SQL schema, relationships)
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md50}{}\doxysubsection{\texorpdfstring{🔄 Future Enhancements}{🔄 Future Enhancements}}\label{README.md_autotoc_md50}
+
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] JWT authentication
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] File upload handling
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] Email service integration (Brevo)
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] PDF generation for invoices
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] Admin dashboard API
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] Rate limiting middleware
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] API documentation (Swagger/\+Open\+API)
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] Unit tests (\doxylink{namespace_p_h_p_unit}{PHPUnit})
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md51}{}\doxysubsection{\texorpdfstring{📧 Contact}{📧 Contact}}\label{README.md_autotoc_md51}
+{\bfseries{Oriane Barreau}} ~\newline
+ Email\+: \href{mailto:contact@ecographiste.fr}{\texttt{contact@ecographiste.\+fr}} ~\newline
+ Formation\+: AFPA DWWM ~\newline
+ Alternance\+: Cybertek
+
+\DoxyHorRuler{0}
+
+
+{\bfseries{Note\+:}} This is a certification project demonstrating professional backend development skills for the DWWM (Développeur Web et Web Mobile) diploma. 

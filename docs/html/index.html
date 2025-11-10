@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HelloCard - Certification DWWM Project: HelloCard 🎴</title>
+<title>HelloCard - Certification DWWM Project: 🎴 HelloCard</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -88,153 +88,170 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">HelloCard 🎴 </div></div>
+  <div class="headertitle"><div class="title">🎴 HelloCard </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__r_e_a_d_m_e"></a></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 📌 Présentation du projet</h1>
-<p>HelloCard est une application web développée dans le cadre de la certification <b>Développeur Web et Web Mobile (DWWM)</b>. <br  />
+<p><b>HelloCard</b> est une application web complète développée dans le cadre de la certification <b>Développeur Web et Web Mobile (DWWM)</b>. <br  />
  Elle permet de générer des <b>cartes de visite personnalisées</b> et propose deux modes d’utilisation :</p>
 <ul>
-<li><b>Visiteur</b> : tester la personnalisation sans sauvegarde.</li>
-<li><b>Utilisateur inscrit</b> : sauvegarder ses cartes, les télécharger en PDF, simuler une commande et recevoir une facture automatique.</li>
+<li>🧪 <b>Visiteur</b> : tester la personnalisation sans sauvegarde</li>
+<li>👤 <b>Utilisateur inscrit</b> : sauvegarder ses cartes, les télécharger en PDF, simuler une commande et recevoir une facture automatique par email</li>
 </ul>
-<p>Ce projet respecte la trame imposée par le <b>Référentiel Emploi DWWM (RE, p.5 et p.7)</b> et couvre l’ensemble des compétences attendues (C1 → C8).</p>
+<p>Ce projet suit la trame imposée par le <b>Référentiel Emploi DWWM</b> (pages 5 et 7) et couvre <b>l’ensemble des 8 compétences (C1 → C8)</b>.</p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 🎯 Objectifs pédagogiques</h1>
 <ul>
-<li>Concevoir et développer une application web complète (front + back).</li>
-<li>Mettre en place une architecture multicouche claire (<b>Front Next.js / Back PHP MVC</b>).</li>
-<li>Gérer une base de données relationnelle <b>MySQL</b> (MCD &amp; MLD validés).</li>
-<li>Implémenter des fonctionnalités avancées (commandes, facturation, statistiques).</li>
-<li>Respecter les normes de sécurité, d’accessibilité et de <b>RGPD</b>.</li>
-<li>Déployer en ligne avec un hébergement professionnel (<b>o2switch</b>).</li>
+<li>Concevoir et développer une <b>application web complète</b> (frontend + backend)</li>
+<li>Mettre en place une <b>architecture multicouche claire (MVC)</b></li>
+<li>Gérer une <b>base de données relationnelle MySQL</b> (MCD &amp; MLD validés)</li>
+<li>Implémenter des fonctionnalités avancées : commandes, facturation, statistiques</li>
+<li>Appliquer les bonnes pratiques de <b>sécurité</b>, <b>accessibilité</b>, et <b>RGPD</b></li>
+<li>Déployer le projet sur un <b>hébergement professionnel (o2switch)</b></li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 🛠️ Stack technique</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
-Frontend</h2>
+🌐 Frontend</h2>
 <ul>
 <li><b>Next.js (React + TypeScript)</b></li>
 <li><b>Material UI (MUI)</b> pour les composants visuels</li>
-<li>Gestion d’état avec <b>React Hooks</b></li>
-<li>Connexion à l’API back en <b>REST</b></li>
+<li><b>React Hooks</b> pour la gestion d’état</li>
+<li>Connexion au backend via <b>API REST</b></li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
-Backend</h2>
+🧱 Backend</h2>
 <ul>
-<li><b>PHP MVC maison</b> (architecture claire : Models, Views, Controllers)</li>
-<li>API REST (CRUD utilisateurs, cartes, commandes, factures)</li>
-<li>Sécurité : sessions, hashage de mot de passe, <span class="tt">.htaccess</span></li>
+<li><b>PHP 8+</b> avec architecture <b>MVC maison</b></li>
+<li><b>Bootstrap 5</b> pour la mise en page et les vues du back-office</li>
+<li><b>API REST</b> (CRUD utilisateurs, cartes, commandes, factures)</li>
+<li><b>PDO + MySQL</b> pour la persistance des données</li>
+<li><b>Sécurité</b> : sessions sécurisées, hashage bcrypt, <span class="tt">.htaccess</span> (Rewrite &amp; Protection)</li>
+<li><b>Génération PDF</b> (factures)</li>
+<li><b>Doxygen</b> pour la documentation technique</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
-Base de données</h2>
+🗄️ Base de données</h2>
 <ul>
 <li><b>MySQL</b> hébergée sur <b>o2switch</b></li>
-<li>Conçue à partir du <b>MCD</b> et <b>MLD</b> (Looping)</li>
-<li>Sauvegarde et restauration automatisées</li>
+<li>Conception via <b>MCD / MLD</b> (Looping)</li>
+<li>Sauvegarde / restauration automatique</li>
+<li>Données cohérentes entre utilisateurs, cartes et factures</li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 📂 Structure du projet</h1>
-<p>HelloCard/ ├── back/ → Backend PHP MVC ├── front/ → Frontend Next.js + MUI ├── docs/ → Documentation (MCD, UML, Dossier Pro, Doxygen) ├── README.md → Présentation du projet └── .gitignore → Fichiers ignorés</p>
-<p>markdown Copier le code</p>
+<p>HelloCard/ ├── back/ → Backend PHP MVC + Bootstrap │ ├── app/ → Models, Views, Controllers, Services │ ├── config/ → Connexions &amp; constantes │ ├── public/ → Point d’entrée web (index.php) │ └── vendor/ → Dépendances Composer ├── front/ → Frontend Next.js + MUI ├── docs/ → Documentation (MCD, UML, Doxygen, Dossier Pro) ├── README.md → Présentation du projet └── .gitignore</p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
-🔐 RGPD et sécurité</h1>
+🔐 RGPD &amp; sécurité</h1>
 <ul>
-<li>Consentement explicite à l’inscription.</li>
-<li><b>Droit à l’oubli</b> : suppression définitive du compte et de toutes les données.</li>
-<li>Sessions PHP sécurisées (<span class="tt">HTTPOnly</span>, <span class="tt">Secure</span>, expiration).</li>
-<li>Hashage des mots de passe avec <b>bcrypt</b>.</li>
-<li>Sauvegarde et archivage des factures <b>pendant X années</b> (obligation légale).</li>
+<li>Consentement explicite à l’inscription ✅</li>
+<li><b>Droit à l’oubli</b> : suppression définitive du compte et des données ✅</li>
+<li>Sessions sécurisées (<span class="tt">HttpOnly</span>, <span class="tt">Secure</span>, durée limitée) ✅</li>
+<li>Hashage des mots de passe avec <b>bcrypt</b> ✅</li>
+<li>Archivage des factures pour la conformité légale ✅</li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 🧾 Commandes &amp; facturation</h1>
 <ul>
-<li>Simulation de commande d’impression (tarifs unitaires).</li>
-<li><b>Tarifs dégressifs</b> appliqués automatiquement (ex : -10% si &gt;100 cartes).</li>
-<li>Génération automatique de factures <b>au format PDF</b>.</li>
-<li>Envoi de la facture par email après chaque commande.</li>
-<li>Archivage légal des factures dans la base de données.</li>
+<li>Simulation de commande avec tarifs unitaires et dégressifs</li>
+<li>Génération automatique de <b>factures PDF</b></li>
+<li><b>Envoi automatique par email</b> après commande</li>
+<li>Archivage légal des factures dans la base de données</li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
-📊 Statistiques (Admin)</h1>
+📊 Statistiques (admin)</h1>
 <ul>
-<li>Dashboard avec filtres <b>date → date</b>.</li>
-<li>Nombre de cartes générées, téléchargées, supprimées.</li>
-<li>Nombre de commandes validées.</li>
-<li>Taux de cartes inachevées (abandonnées avant validation).</li>
-<li>Export CSV/Excel possible pour les rapports.</li>
+<li>Dashboard complet avec filtres date → date</li>
+<li>Indicateurs :<ul>
+<li>nombre de cartes générées / téléchargées</li>
+<li>commandes validées</li>
+<li>taux d’abandon</li>
+</ul>
+</li>
+<li>Export possible en <b>CSV / Excel</b></li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 👤 Fonctionnalités utilisateur</h1>
-<ul>
-<li><b>Visiteur</b> : personnalisation libre (sans sauvegarde).</li>
-<li><b>Utilisateur inscrit</b> :<ul>
-<li>Créer et sauvegarder plusieurs cartes.</li>
-<li>Télécharger une carte en <b>PDF</b>.</li>
-<li>Modifier ou supprimer ses cartes.</li>
-<li>Passer commande avec facturation.</li>
-<li>Consulter l’historique de ses commandes.</li>
-</ul>
-</li>
-</ul>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Rôle  </th><th class="markdownTableHeadNone">Fonctionnalités principales  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Visiteur</b>  </td><td class="markdownTableBodyNone">Personnalisation libre sans sauvegarde  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Utilisateur inscrit</b>  </td><td class="markdownTableBodyNone">Créer / modifier / supprimer ses cartes, les télécharger en PDF, passer commande, recevoir facture  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Admin</b>  </td><td class="markdownTableBodyNone">Consulter statistiques globales, gérer utilisateurs, exporter données  </td></tr>
+</table>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
-📖 Documentation</h1>
-<p>Le projet inclut une documentation technique et fonctionnelle dans le dossier <span class="tt">docs/</span> :</p>
+📖 Documentation intégrée</h1>
+<p>📁 <span class="tt">docs/</span> contient :</p>
 <ul>
 <li><b>MCD / MLD</b> (Looping)</li>
-<li><b>Diagramme de cas d’utilisation UML</b></li>
-<li><b>Wireframes</b> (Figma, PC-first + Mobile-first)</li>
-<li><b>Dossier professionnel</b> (conforme au RE DWWM)</li>
-<li><b>Documentation technique auto-générée</b> avec <b>Doxygen</b></li>
-<li><b>Jeu de tests</b> (recettes utilisateurs + admin)</li>
+<li><b>Diagrammes UML</b> (cas d’utilisation)</li>
+<li><b>Wireframes</b> (Figma PC-first / Mobile-first)</li>
+<li><b>Dossier professionnel</b> conforme au RE DWWM</li>
+<li><b>Documentation technique</b> (auto-générée via Doxygen)</li>
+<li><b>Jeux de tests</b> et recettes fonctionnelles</li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 🚀 Déploiement</h1>
 <ul>
 <li>Hébergement : <b>o2switch</b></li>
-<li>Dépôt GitHub : <b>privé</b> en développement → <b>public</b> à la soutenance.</li>
-<li>Base de données MySQL dédiée.</li>
-<li>Front déployé en production sur domaine (ex : <span class="tt">hellocard.fr</span>).</li>
-<li><b>Scripts de migration BDD</b> inclus.</li>
+<li>Domaine : <span class="tt"><a href="https://hellocard.ecographiste.fr">https://hellocard.ecographiste.fr</a></span></li>
+<li>Backend : <span class="tt">/back/public</span></li>
+<li>Base de données MySQL dédiée</li>
+<li>Dépôt GitHub : privé pendant le développement, public pour la soutenance</li>
+<li>Scripts de migration BDD inclus</li>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-📚 Couverture des compétences DWWM</h1>
-<ul>
-<li><b>C1</b> : Maquetter une application (Wireframes Figma).</li>
-<li><b>C2</b> : Réaliser une interface statique et adaptable (Next.js + MUI).</li>
-<li><b>C3</b> : Développer une interface dynamique (React Hooks + API REST).</li>
-<li><b>C4</b> : Réaliser une interface avec CMS / gestion de contenu (simulation côté back PHP MVC).</li>
-<li><b>C5</b> : Créer une base de données (MCD, MLD, SQL MySQL).</li>
-<li><b>C6</b> : Développer les composants d’accès aux données (CRUD avec PDO).</li>
-<li><b>C7</b> : Développer le back-end (PHP MVC + sécurité).</li>
-<li><b>C8</b> : Préparer et exécuter les tests (recettes fonctionnelles et admin).</li>
-</ul>
+📚 Compétences DWWM couvertes</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Compétence  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>C1</b>  </td><td class="markdownTableBodyNone">Maquetter une application (Figma)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>C2</b>  </td><td class="markdownTableBodyNone">Réaliser une interface statique et adaptable (Next.js + MUI)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>C3</b>  </td><td class="markdownTableBodyNone">Développer une interface dynamique (React Hooks + API REST)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>C4</b>  </td><td class="markdownTableBodyNone">Réaliser une interface de gestion (PHP MVC + Bootstrap)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>C5</b>  </td><td class="markdownTableBodyNone">Créer une base de données (MCD, MLD, SQL MySQL)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>C6</b>  </td><td class="markdownTableBodyNone">Développer les composants d’accès aux données (CRUD avec PDO)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>C7</b>  </td><td class="markdownTableBodyNone">Développer le back-end (PHP MVC + sécurité)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>C8</b>  </td><td class="markdownTableBodyNone">Préparer et exécuter les tests (recettes utilisateurs et admin)  </td></tr>
+</table>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 👩‍💻 Auteur</h1>
-<p>Projet réalisé par <b>Oriane Barreau</b> dans le cadre de la certification <b>DWWM</b>. <br  />
- Alternance chez <b>Cybertek/Grosbill</b> et formation <b>AFPA</b>.</p>
+<p>Projet réalisé par <b>Oriane Barreau</b> <br  />
+ 📍 Alternance : <b>Cybertek</b> <br  />
+ 🎓 Formation : <b>AFPA - Titre DWWM</b></p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
-🔮 Perspectives</h1>
+🔮 Perspectives d’évolution</h1>
 <ul>
-<li>Intégration d’une <b>API d’impression réelle</b> (Exaprint, Moo, Vistaprint).</li>
-<li>Module statistique avancé avec visualisations graphiques.</li>
-<li>Personnalisation multi-modèles (templates de cartes variés).</li>
-<li>Export CSV/Excel automatisé des commandes et factures.</li>
-<li>Authentification OAuth (Google, LinkedIn). </li>
+<li>Intégration d’une <b>API d’impression réelle</b> (Vistaprint, Exaprint…)</li>
+<li>Nouveaux templates de cartes personnalisables</li>
+<li>Statistiques graphiques (chart.js / Recharts)</li>
+<li>Export automatique des commandes (CSV/Excel)</li>
+<li>Authentification OAuth (Google / LinkedIn) </li>
 </ul>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>

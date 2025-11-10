@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['🧪_20testing_0',['🧪 Testing',['..//Users/ririb/Desktop/HelloCard/docs/08_Testing/README.md#autotoc_md57',1,'']]]
+  ['📊_20database_20schema_0',['📊 Database Schema',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md33',1,'']]],
+  ['📊_20statistiques_20admin_1',['📊 Statistiques (admin)',['../index.html#autotoc_md16',1,'']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🧾_20commandes_20facturation_0',['🧾 Commandes &amp;amp; facturation',['../index.html#autotoc_md14',1,'']]]
+  ['📝_20usage_20example_0',['📝 Usage Example',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md42',1,'']]]
 ];

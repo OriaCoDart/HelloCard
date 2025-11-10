@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['rgpd_0',['RGPD',['..//Users/ririb/Desktop/HelloCard/docs/06_Security_RGPD/README.md#autotoc_md48',1,'🔐 Security &amp; RGPD'],['../md_docs_2_s_u_m_m_a_r_y.html#autotoc_md70',1,'6. Security &amp; RGPD'],['..//Users/ririb/Desktop/HelloCard/docs/06_Security_RGPD/README.md#autotoc_md51',1,'RGPD']]],
-  ['rgpd_20et_20sécurité_1',['🔐 RGPD et sécurité',['../index.html#autotoc_md12',1,'']]],
-  ['roles_2',['Roles',['..//Users/ririb/Desktop/HelloCard/docs/06_Security_RGPD/README.md#autotoc_md50',1,'']]]
+  ['name_0',['Property name',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md81',1,'']]],
+  ['need_20it_1',['Why you might need it',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpmailer/phpmailer/README.md#autotoc_md148',1,'']]],
+  ['notices_20relating_20to_20phpmailer_2',['Security notices relating to PHPMailer',['../md_back_2vendor_2phpmailer_2phpmailer_2_s_e_c_u_r_i_t_y.html',1,'']]]
 ];

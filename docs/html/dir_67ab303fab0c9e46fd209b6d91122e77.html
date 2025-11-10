@@ -92,14 +92,208 @@ $(function(){initNavTree('dir_67ab303fab0c9e46fd209b6d91122e77.html','',''); });
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-subdirs" class="groupheader"><a id="subdirs" name="subdirs"></a>
+Directories</h2></td></tr>
+<tr class="memitem:api" id="r_api"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_f75fd7c4972d687ecc998adbc0aad1d3.html">api</a></td></tr>
+<tr class="memitem:app" id="r_app"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_c6fd51da3ca7a484e71bfad94a895937.html">app</a></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_ec6748244428fbea73ccb03ac4813ab1.html">config</a></td></tr>
+<tr class="memitem:controllers" id="r_controllers"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_58a0c37f59180023e9f48f5031dbafde.html">controllers</a></td></tr>
+<tr class="memitem:models" id="r_models"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_3467f3bbac6db419e7d557b5bc082c7d.html">models</a></td></tr>
+<tr class="memitem:tests" id="r_tests"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_b9943214c5b9eaccde27cc98f3966280.html">tests</a></td></tr>
+<tr class="memitem:utils" id="r_utils"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_669ff61a98ff9aac3b80b40911b65595.html">utils</a></td></tr>
+<tr class="memitem:vendor" id="r_vendor"><td class="memItemLeft" align="right" valign="top"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_326f73ffa61ab4d71b69bad3366dc4aa.html">vendor</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
-<tr class="memitem:config_2Eexample_2Ephp" id="r_config_2Eexample_2Ephp"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8example_8php.html">config.example.php</a></td></tr>
-<tr class="memdesc:config_8example_8php"><td class="mdescLeft">&#160;</td><td class="mdescRight">Example configuration file for database connection. <br /></td></tr>
+<tr class="memitem:admin_2Ephp" id="r_admin_2Ephp"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="admin_8php.html">admin.php</a></td></tr>
+<tr class="memitem:index_2Ephp" id="r_index_2Ephp"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="index_8php.html">index.php</a></td></tr>
+<tr class="memdesc:index_8php"><td class="mdescLeft">&#160;</td><td class="mdescRight">API entry point for HelloCard backend. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
-Backend code for HelloCard</h1>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+HelloCard Backend API</h1>
+<p><b>Author:</b> Oriane Barreau <br  />
+ <b>Project:</b> DWWM Certification <br  />
+ <b>Date:</b> November 2025</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+🎯 Overview</h1>
+<p>Professional PHP backend API for HelloCard business card generator. <br  />
+ Implements MVC architecture with RESTful API design.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+🏗️ Architecture</h1>
+<div class="fragment"><div class="line">backend/</div>
+<div class="line">├── index.php                  # Entry point</div>
+<div class="line">├── .htaccess                  # URL rewriting &amp; security</div>
+<div class="line">├── .env                       # Configuration (create from .env.example)</div>
+<div class="line">├── config/</div>
+<div class="line">│   ├── Database.php          # Singleton DB connection</div>
+<div class="line">│   ├── SessionConfig.php     # Secure session management</div>
+<div class="line">│   ├── Cors.php              # CORS headers</div>
+<div class="line">│   └── Router.php            # API routing</div>
+<div class="line">├── controllers/</div>
+<div class="line">│   ├── AuthController.php    # Authentication logic</div>
+<div class="line">│   └── CardController.php    # Business card CRUD</div>
+<div class="line">├── models/</div>
+<div class="line">│   ├── User.php              # User data access</div>
+<div class="line">│   └── Card.php              # Card data access</div>
+<div class="line">└── utils/</div>
+<div class="line">    ├── Response.php          # JSON response formatting</div>
+<div class="line">    └── Validator.php         # Input validation</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+🔐 Security Features</h1>
+<ul>
+<li>✅ <b>Password Hashing:</b> Bcrypt with cost factor 12</li>
+<li>✅ <b>SQL Injection Prevention:</b> PDO prepared statements</li>
+<li>✅ <b>XSS Prevention:</b> Input sanitization</li>
+<li>✅ <b>CSRF Protection:</b> Token-based validation</li>
+<li>✅ <b>Session Security:</b> HttpOnly, Secure, SameSite cookies</li>
+<li>✅ <b>HTTPS Only:</b> Automatic redirection</li>
+<li>✅ <b>Rate Limiting:</b> Login attempt tracking (planned)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+📊 Database Schema</h1>
+<p><b>Tables:</b> 12 tables with foreign key constraints</p>
+<p><b>Main entities:</b></p><ul>
+<li><span class="tt">user_account</span> - <a class="el" href="class_user.html">User</a> accounts with roles</li>
+<li><span class="tt">business_card</span> - Business cards with templates</li>
+<li><span class="tt">orders</span> - <a class="el" href="class_card.html">Card</a> orders</li>
+<li><span class="tt">invoices</span> - Generated invoices</li>
+<li><span class="tt">template</span> - <a class="el" href="class_card.html">Card</a> design templates</li>
+<li><span class="tt">address</span> - <a class="el" href="class_user.html">User</a> addresses</li>
+<li><span class="tt">logs</span> - Activity tracking</li>
+<li><span class="tt">login_attempts</span> - Security monitoring</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+🔌 API Endpoints</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+Authentication</h2>
+<div class="fragment"><div class="line">POST   /api/register        Register new user</div>
+<div class="line">POST   /api/login           User login</div>
+<div class="line">POST   /api/logout          User logout</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+Business Cards</h2>
+<div class="fragment"><div class="line">GET    /api/cards/my-cards  Get user&#39;s cards</div>
+<div class="line">GET    /api/cards/:id       Get specific card</div>
+<div class="line">POST   /api/cards/create    Create new card</div>
+<div class="line">PUT    /api/cards/:id       Update card</div>
+<div class="line">DELETE /api/cards/:id       Delete card</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+🚀 Installation</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+1. Database Setup</h2>
+<div class="fragment"><div class="line"><span class="comment">-- Import SQL schema</span></div>
+<div class="line">mysql -u baor1819_hellocard -p baor1819_hellocard &lt; hellocard.<span class="keyword">sql</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+2. Configuration</h2>
+<div class="fragment"><div class="line"># Create environment file</div>
+<div class="line">cp .env.example .env</div>
+<div class="line"> </div>
+<div class="line"># Edit with your credentials</div>
+<div class="line">nano .env</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+3. File Upload</h2>
+<div class="fragment"><div class="line">Upload entire backend/ folder to:</div>
+<div class="line">/hellocard.ecographiste.fr/api/</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+4. Test</h2>
+<div class="fragment"><div class="line"># Test endpoint</div>
+<div class="line">curl https://hellocard.ecographiste.fr/api/</div>
+<div class="line"> </div>
+<div class="line"># Expected response:</div>
+<div class="line">{&quot;success&quot;:false,&quot;error&quot;:&quot;Route not found&quot;}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+📝 Usage Example</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Register User</h2>
+<div class="fragment"><div class="line">curl -X POST https://hellocard.ecographiste.fr/api/register \</div>
+<div class="line">  -H &quot;Content-Type: application/json&quot; \</div>
+<div class="line">  -d &#39;{</div>
+<div class="line">    &quot;email&quot;: &quot;user@example.com&quot;,</div>
+<div class="line">    &quot;password&quot;: &quot;SecurePass123&quot;,</div>
+<div class="line">    &quot;first_name&quot;: &quot;John&quot;,</div>
+<div class="line">    &quot;last_name&quot;: &quot;Doe&quot;,</div>
+<div class="line">    &quot;gdpr_consent&quot;: true</div>
+<div class="line">  }&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+Login</h2>
+<div class="fragment"><div class="line">curl -X POST https://hellocard.ecographiste.fr/api/login \</div>
+<div class="line">  -H &quot;Content-Type: application/json&quot; \</div>
+<div class="line">  -c cookies.txt \</div>
+<div class="line">  -d &#39;{</div>
+<div class="line">    &quot;email&quot;: &quot;user@example.com&quot;,</div>
+<div class="line">    &quot;password&quot;: &quot;SecurePass123&quot;</div>
+<div class="line">  }&#39;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Create Card</h2>
+<div class="fragment"><div class="line">curl -X POST https://hellocard.ecographiste.fr/api/cards/create \</div>
+<div class="line">  -H &quot;Content-Type: application/json&quot; \</div>
+<div class="line">  -b cookies.txt \</div>
+<div class="line">  -d &#39;{</div>
+<div class="line">    &quot;card_name&quot;: &quot;John Doe&quot;,</div>
+<div class="line">    &quot;card_title&quot;: &quot;Web Developer&quot;,</div>
+<div class="line">    &quot;card_email&quot;: &quot;john@example.com&quot;,</div>
+<div class="line">    &quot;card_phone&quot;: &quot;+33 6 12 34 56 78&quot;,</div>
+<div class="line">    &quot;card_company&quot;: &quot;TechCorp&quot;,</div>
+<div class="line">    &quot;id_template&quot;: 1</div>
+<div class="line">  }&#39;</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+🛠️ Development</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Code Style</h2>
+<ul>
+<li><b>Commenting:</b> Doxygen format (English)</li>
+<li><b>UI Text:</b> French (user-facing)</li>
+<li><b>Inline Comments:</b> English (technical documentation)</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+Testing</h2>
+<div class="fragment"><div class="line"># Test database connection</div>
+<div class="line">php -r &quot;require &#39;config/Database.php&#39;; Database::getInstance();&quot;</div>
+<div class="line"> </div>
+<div class="line"># Test routing</div>
+<div class="line">php -S localhost:8000 index.php</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+📚 DWWM Competencies</h1>
+<p>This backend demonstrates:</p>
+<ul>
+<li><b>C6:</b> Data access components (CRUD with PDO)</li>
+<li><b>C7:</b> Backend development (MVC, security, API)</li>
+<li><b>C5:</b> <a class="el" href="class_database.html">Database</a> design (SQL schema, relationships)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+🔄 Future Enhancements</h1>
+<ul class="check">
+<li class="unchecked">JWT authentication</li>
+</ul>
+<ul class="check">
+<li class="unchecked">File upload handling</li>
+</ul>
+<ul class="check">
+<li class="unchecked">Email service integration (Brevo)</li>
+</ul>
+<ul class="check">
+<li class="unchecked">PDF generation for invoices</li>
+</ul>
+<ul class="check">
+<li class="unchecked">Admin dashboard API</li>
+</ul>
+<ul class="check">
+<li class="unchecked">Rate limiting middleware</li>
+</ul>
+<ul class="check">
+<li class="unchecked">API documentation (Swagger/OpenAPI)</li>
+</ul>
+<ul class="check">
+<li class="unchecked">Unit tests (<a class="el" href="namespace_p_h_p_unit.html">PHPUnit</a>)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+📧 Contact</h1>
+<p><b>Oriane Barreau</b> <br  />
+ Email: <a href="#" onclick="location.href='mai'+'lto:'+'con'+'ta'+'ct@'+'ec'+'ogr'+'ap'+'his'+'te'+'.fr'; return false;">conta<span class="obfuscator">.nosp@m.</span>ct@e<span class="obfuscator">.nosp@m.</span>cogra<span class="obfuscator">.nosp@m.</span>phis<span class="obfuscator">.nosp@m.</span>te.fr</a> <br  />
+ Formation: AFPA DWWM <br  />
+ Alternance: Cybertek</p>
+<hr  />
+<p><b>Note:</b> This is a certification project demonstrating professional backend development skills for the DWWM (Développeur Web et Web Mobile) diploma. </p>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

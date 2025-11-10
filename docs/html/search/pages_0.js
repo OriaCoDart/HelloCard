@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['1_20project_20overview_0',['1. Project Overview',['../md_docs_2_s_u_m_m_a_r_y.html#autotoc_md65',1,'']]]
+  ['_24_5fserver_20request_5ftime_5ffloat_20rsquo_0',['Duration since PHP Startup (using unreliable &amp;lsquo;$_SERVER[&apos;REQUEST_TIME_FLOAT&amp;rsquo;]`)',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpunit/php-timer/README.md#autotoc_md341',1,'']]]
 ];

@@ -1,15 +1,15 @@
 var searchData=
 [
-  ['sécurité_0',['🔐 RGPD et sécurité',['../index.html#autotoc_md12',1,'']]],
-  ['scenarios_1',['Scenarios',['..//Users/ririb/Desktop/HelloCard/docs/08_Testing/README.md#autotoc_md59',1,'Admin Scenarios'],['..//Users/ririb/Desktop/HelloCard/docs/08_Testing/README.md#autotoc_md58',1,'User Scenarios']]],
-  ['script_2',['SQL Script',['..//Users/ririb/Desktop/HelloCard/docs/02_Database/README.md#autotoc_md35',1,'']]],
-  ['security_20rgpd_3',['Security RGPD',['..//Users/ririb/Desktop/HelloCard/docs/06_Security_RGPD/README.md#autotoc_md48',1,'🔐 Security &amp; RGPD'],['../md_docs_2_s_u_m_m_a_r_y.html#autotoc_md70',1,'6. Security &amp; RGPD']]],
-  ['specifications_4',['Specifications',['..//Users/ririb/Desktop/HelloCard/docs/04_Functional_Specs/README.md#autotoc_md41',1,'⚙️ Functional Specifications'],['..//Users/ririb/Desktop/HelloCard/docs/05_Technical_Specs/README.md#autotoc_md44',1,'🔧 Technical Specifications'],['../md_docs_2_s_u_m_m_a_r_y.html#autotoc_md68',1,'4. Functional Specifications'],['../md_docs_2_s_u_m_m_a_r_y.html#autotoc_md69',1,'5. Technical Specifications']]],
-  ['sql_20script_5',['SQL Script',['..//Users/ririb/Desktop/HelloCard/docs/02_Database/README.md#autotoc_md35',1,'']]],
-  ['stack_6',['Stack',['..//Users/ririb/Desktop/HelloCard/docs/05_Technical_Specs/README.md#autotoc_md45',1,'']]],
-  ['stack_20technique_7',['🛠️ Stack technique',['../index.html#autotoc_md5',1,'']]],
-  ['started_8',['Getting Started',['..//Users/ririb/Desktop/HelloCard/front/README.md#autotoc_md75',1,'']]],
-  ['statistiques_20admin_9',['📊 Statistiques (Admin)',['../index.html#autotoc_md16',1,'']]],
-  ['structure_10',['General structure',['..//Users/ririb/Desktop/HelloCard/docs/03_Architecture/README.md#autotoc_md38',1,'']]],
-  ['structure_20du_20projet_11',['📂 Structure du projet',['../index.html#autotoc_md10',1,'']]]
+  ['object_20enumerator_0',['sebastian/object-enumerator',['..//Users/ririb/Desktop/HelloCard/back/vendor/sebastian/object-enumerator/README.md#autotoc_md755',1,'']]],
+  ['object_20reflector_1',['sebastian/object-reflector',['..//Users/ririb/Desktop/HelloCard/back/vendor/sebastian/object-reflector/README.md#autotoc_md783',1,'']]],
+  ['objectifs_20pédagogiques_2',['🎯 Objectifs pédagogiques',['../index.html#autotoc_md3',1,'']]],
+  ['of_20code_3',['sebastian/lines-of-code',['..//Users/ririb/Desktop/HelloCard/back/vendor/sebastian/lines-of-code/README.md#autotoc_md718',1,'']]],
+  ['of_20conduct_4',['Code of Conduct',['../md_back_2vendor_2egulias_2email-validator_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md59',1,'']]],
+  ['of_20contents_5',['Table of Contents',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md72',1,'']]],
+  ['of_20utf_208_20in_20email_6',['A short history of UTF-8 in email',['../md_back_2vendor_2phpmailer_2phpmailer_2_s_m_t_p_u_t_f8.html',1,'']]],
+  ['on_20vercel_7',['Deploy on Vercel',['..//Users/ririb/Desktop/HelloCard/front/README.md#autotoc_md944',1,'']]],
+  ['our_20pledge_8',['Our Pledge',['../md_back_2vendor_2egulias_2email-validator_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md60',1,'']]],
+  ['our_20standards_9',['Our Standards',['../md_back_2vendor_2egulias_2email-validator_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md61',1,'']]],
+  ['overriding_20_5f_5fclone_10',['Overriding &lt;span class=&quot;tt&quot;&gt;__clone()&lt;/span&gt;',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md76',1,'']]],
+  ['overview_11',['🎯 Overview',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md30',1,'']]]
 ];

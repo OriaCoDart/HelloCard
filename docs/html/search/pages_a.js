@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['backend_0',['Backend',['../index.html#autotoc_md7',1,'Backend'],['..//Users/ririb/Desktop/HelloCard/docs/07_Deployment/README.md#autotoc_md55',1,'Backend']]],
-  ['backend_20code_20for_20hellocard_1',['Backend code for HelloCard',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md74',1,'']]],
-  ['base_20de_20données_2',['Base de données',['../index.html#autotoc_md8',1,'']]]
+  ['_5f_5fclone_0',['Overriding &lt;span class=&quot;tt&quot;&gt;__clone()&lt;/span&gt;',['..//Users/ririb/Desktop/HelloCard/back/vendor/myclabs/deep-copy/README.md#autotoc_md76',1,'']]]
 ];

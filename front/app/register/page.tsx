@@ -96,17 +96,20 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          first_name: formData.firstName,
-          last_name: formData.lastName,
-          email: formData.email,
-          password: formData.password,
-          gdpr_consent: formData.gdprConsent,
-        }),
-      });
+      const response = await fetch(
+        "https://hellocard.ecographiste.fr/api/register",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            first_name: formData.firstName,
+            last_name: formData.lastName,
+            email: formData.email,
+            password: formData.password,
+            gdpr_consent: formData.gdprConsent,
+          }),
+        }
+      );
 
       const data = await response.json();
 

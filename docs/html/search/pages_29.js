@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🔧_20technical_20specifications_0',['🔧 Technical Specifications',['..//Users/ririb/Desktop/HelloCard/docs/05_Technical_Specs/README.md#autotoc_md44',1,'']]]
+  ['👩‍💻_20auteur_0',['👩‍💻 Auteur',['../index.html#autotoc_md26',1,'']]]
 ];

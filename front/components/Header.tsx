@@ -2,7 +2,6 @@
  * @file Header.tsx
  * @brief Main header component with navigation and accessibility features
  * @author Oriane Barreau
- * @date 2025-11-09
  *
  * @details
  * Accessible header component following RGAA guidelines:
@@ -12,12 +11,13 @@
  * - Skip to main content link
  * - High contrast text (WCAG AA compliant)
  * - Integrates with existing MUI theme
+ * - Dynamic navigation based on authentication status
  */
 
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Box,
   Container,
@@ -35,18 +35,45 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+  /**
+   * @brief Check authentication status on component mount
+   * @details Reads JWT token from localStorage to determine if user is logged in
+   */
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setIsAuthenticated(!!token);
+  }, [pathname]); // Re-check on route change
+
+  /**
+   * @brief Handle user logout
+   * @details Removes token from localStorage and redirects to home page
+   */
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsAuthenticated(false);
+    setMobileMenuOpen(false);
+    router.push("/");
+  };
+
+  /**
+   * @brief Navigation items - dynamic based on authentication status
+   */
   const navigationItems = [
     { href: "/", label: "Accueil" },
     { href: "/generator", label: "Créer une carte" },
-    { href: "/login", label: "Se connecter" },
+    ...(isAuthenticated
+      ? [{ href: "#", label: "Connecté", isStatus: true }]
+      : [{ href: "/login", label: "Se connecter" }]),
   ];
 
   return (
@@ -149,16 +176,19 @@ export default function Header() {
               {navigationItems.map((item) => (
                 <Button
                   key={item.href}
-                  component={Link}
-                  href={item.href}
+                  component={item.isStatus ? "span" : Link}
+                  href={item.isStatus ? undefined : item.href}
                   sx={{
                     color: "white",
                     fontSize: "14px",
-                    fontWeight: 500,
+                    fontWeight: item.isStatus ? 600 : 500,
                     textTransform: "none",
                     px: 2,
                     "&:hover": {
-                      backgroundColor: "rgba(255,255,255,0.1)",
+                      backgroundColor: item.isStatus
+                        ? "transparent"
+                        : "rgba(255,255,255,0.1)",
+                      cursor: item.isStatus ? "default" : "pointer",
                     },
                     ...(pathname === item.href && {
                       backgroundColor: "rgba(255,255,255,0.2)",
@@ -170,6 +200,26 @@ export default function Header() {
                   {item.label}
                 </Button>
               ))}
+
+              {/* Logout button when authenticated */}
+              {isAuthenticated && (
+                <Button
+                  onClick={handleLogout}
+                  sx={{
+                    color: "white",
+                    fontSize: "14px",
+                    fontWeight: 500,
+                    textTransform: "none",
+                    px: 2,
+                    "&:hover": {
+                      backgroundColor: "rgba(255,255,255,0.1)",
+                    },
+                  }}
+                  aria-label="Se déconnecter"
+                >
+                  Déconnexion
+                </Button>
+              )}
             </Box>
           )}
 
@@ -212,21 +262,46 @@ export default function Header() {
             {navigationItems.map((item) => (
               <ListItem key={item.href} disablePadding>
                 <ListItemButton
-                  component={Link}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  component={item.isStatus ? "div" : Link}
+                  href={item.isStatus ? undefined : item.href}
+                  onClick={
+                    item.isStatus ? undefined : () => setMobileMenuOpen(false)
+                  }
                   selected={pathname === item.href}
                   aria-current={pathname === item.href ? "page" : undefined}
+                  sx={{
+                    cursor: item.isStatus ? "default" : "pointer",
+                    "&:hover": {
+                      backgroundColor: item.isStatus
+                        ? "transparent"
+                        : "rgba(0,0,0,0.04)",
+                    },
+                  }}
                 >
                   <ListItemText
                     primary={item.label}
                     primaryTypographyProps={{
-                      fontWeight: pathname === item.href ? 700 : 400,
+                      fontWeight:
+                        pathname === item.href || item.isStatus ? 700 : 400,
                     }}
                   />
                 </ListItemButton>
               </ListItem>
             ))}
+
+            {/* Logout button in mobile menu */}
+            {isAuthenticated && (
+              <ListItem disablePadding>
+                <ListItemButton onClick={handleLogout}>
+                  <ListItemText
+                    primary="Déconnexion"
+                    primaryTypographyProps={{
+                      fontWeight: 400,
+                    }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            )}
           </List>
         </Box>
       </Drawer>

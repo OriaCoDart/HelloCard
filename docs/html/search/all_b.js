@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['backend_0',['Backend',['../index.html#autotoc_md7',1,'Backend'],['..//Users/ririb/Desktop/HelloCard/docs/07_Deployment/README.md#autotoc_md55',1,'Backend']]],
-  ['backend_20code_20for_20hellocard_1',['Backend code for HelloCard',['..//Users/ririb/Desktop/HelloCard/back/README.md#autotoc_md74',1,'']]],
-  ['base_20de_20données_2',['Base de données',['../index.html#autotoc_md8',1,'']]]
+  ['95_2dd5a85a6d316b7d28_2ejs_0',['95-d5a85a6d316b7d28.js',['../95-d5a85a6d316b7d28_8js.html',1,'']]],
+  ['969_2e5c1c7b288159de33_2ejs_1',['969.5c1c7b288159de33.js',['../969_85c1c7b288159de33_8js.html',1,'']]]
 ];

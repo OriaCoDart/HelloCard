@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['📂_20structure_20du_20projet_0',['📂 Structure du projet',['../index.html#autotoc_md10',1,'']]]
+  ['–_20a_20full_20featured_20email_20creation_20and_20transfer_20class_20for_20php_0',['PHPMailer – A full-featured email creation and transfer class for PHP',['..//Users/ririb/Desktop/HelloCard/back/vendor/phpmailer/phpmailer/README.md#autotoc_md146',1,'']]]
 ];

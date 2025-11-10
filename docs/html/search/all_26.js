@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['📌_20présentation_20du_20projet_0',['📌 Présentation du projet',['../index.html#autotoc_md1',1,'']]],
-  ['📌_20project_20overview_1',['📌 Project Overview',['..//Users/ririb/Desktop/HelloCard/docs/01_Project_Overview/README.md#autotoc_md29',1,'']]]
+  ['zwnj_0',['ZWNJ',['../class_symfony_1_1_polyfill_1_1_intl_1_1_idn_1_1_resources_1_1unidata_1_1_regex.html#a67530f4407f3b7e6f9f29a56ff8a7312',1,'Symfony::Polyfill::Intl::Idn::Resources::unidata::Regex']]]
 ];

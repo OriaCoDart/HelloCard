@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['1_20project_20overview_0',['1. Project Overview',['../md_docs_2_s_u_m_m_a_r_y.html#autotoc_md65',1,'']]]
+  ['_2ephp_2dcs_2dfixer_2edist_2ephp_0',['.php-cs-fixer.dist.php',['../_8php-cs-fixer_8dist_8php.html',1,'']]]
 ];
