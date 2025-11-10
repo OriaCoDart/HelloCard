@@ -1,13 +1,104 @@
-# HelloCard API - Simple routing
-RewriteEngine On
+# ====================================================
+# HelloCard Backend API - Apache Configuration
+# ====================================================
+# @file .htaccess
+# @brief Apache configuration for RESTful API routing and security
+# @author Oriane Barreau
+# @version 2.0
+#
+# This configuration handles:
+# - URL rewriting for clean REST endpoints
+# - CORS headers for frontend-backend communication
+# - Security headers and file protection
+# - HTTPS enforcement
+# ====================================================
 
-# Add .php extension if file exists
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^([^/]+)$ $1.php [L]
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /api/
+    
+    # Force HTTPS in production
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Automatically add .php extension to clean URLs
+    # Example: /api/register becomes /api/register.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
+    
+    # Handle auth subdirectory
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^auth/(.+)$ auth/$1.php [L,QSA]
+</IfModule>
 
-# CORS
+# ====================================================
+# CORS Headers - Critical for frontend communication
+# ====================================================
 <IfModule mod_headers.c>
-    Header set Access-Control-Allow-Origin "*"
-    Header set Access-Control-Allow-Methods "POST, GET, OPTIONS"
-    Header set Access-Control-Allow-Headers "Content-Type"
+    # Allow cross-origin requests from frontend
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "POST, GET, OPTIONS, DELETE, PUT"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always set Access-Control-Max-Age "3600"
+    
+    # Ensure CORS headers on PHP files
+    <FilesMatch "\.(php)$">
+        Header always set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+    
+    # Security headers
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header unset X-Powered-By
+</IfModule>
+
+# ====================================================
+# Security: Block access to sensitive files
+# ====================================================
+<FilesMatch "\.(env|sql|log|bak|config|ini|sh|md)$">
+    Require all denied
+</FilesMatch>
+
+<Files ".env">
+    Require all denied
+</Files>
+
+<Files ".env.example">
+    Require all denied
+</Files>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# ====================================================
+# Disable directory listing
+# ====================================================
+Options -Indexes
+
+# ====================================================
+# PHP Configuration
+# ====================================================
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
+# ====================================================
+# MIME types
+# ====================================================
+<IfModule mod_mime.c>
+    AddType application/json .json
 </IfModule>
