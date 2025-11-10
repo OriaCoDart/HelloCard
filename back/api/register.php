@@ -3,6 +3,8 @@
 /**
  * @file register.php
  * @brief User registration endpoint
+ * @author HelloCard Team
+ * @version 1.1 - Fixed to accept first_name and last_name
  */
 
 header('Content-Type: application/json');
@@ -32,12 +34,26 @@ if (file_exists(__DIR__ . '/.env')) {
 }
 
 // Get JSON input
-$data = json_decode(file_get_contents('php://input'), true);
+$raw_input = file_get_contents('php://input');
+error_log("RAW INPUT: " . $raw_input);
 
-// Validate
-if (!isset($data['email']) || !isset($data['password']) || !isset($data['username'])) {
+$data = json_decode($raw_input, true);
+error_log("DECODED DATA: " . json_encode($data));
+error_log("HAS EMAIL: " . (isset($data['email']) ? 'YES' : 'NO'));
+error_log("HAS PASSWORD: " . (isset($data['password']) ? 'YES' : 'NO'));
+error_log("HAS FIRST_NAME: " . (isset($data['first_name']) ? 'YES' : 'NO'));
+
+// Validate required fields
+if (!isset($data['email']) || !isset($data['password']) || !isset($data['first_name'])) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'error' => 'Champs requis manquants']);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Champs requis manquants',
+        'debug' => [
+            'raw' => substr($raw_input, 0, 100),
+            'data' => $data
+        ]
+    ]);
     exit;
 }
 
@@ -51,26 +67,33 @@ if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
 // Hash password
 $hashedPassword = password_hash($data['password'], PASSWORD_BCRYPT, ['cost' => 12]);
 
-// Use username as first_name for simplicity
-$firstName = $data['username'];
+// Get user data
+$firstName = $data['first_name'];
 $lastName = isset($data['last_name']) ? $data['last_name'] : '';
+$gdprConsent = isset($data['gdpr_consent']) && $data['gdpr_consent'] ? 1 : 0;
 
 try {
     // Connect to database
     $pdo = new PDO(
         "mysql:host=" . $_ENV['DB_HOST'] . ";dbname=" . $_ENV['DB_NAME'] . ";charset=utf8mb4",
         $_ENV['DB_USER'],
-        $_ENV['DB_PASS'],
+        $_ENV['DB_PASSWORD'],
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
 
-    // Insert user (gdpr_consent automatically set to 1)
+    // Insert user
     $stmt = $pdo->prepare("
         INSERT INTO user_account (email, password, first_name, last_name, id_role, gdpr_consent, consent_date, created_at) 
-        VALUES (?, ?, ?, ?, 2, 1, NOW(), NOW())
+        VALUES (?, ?, ?, ?, 2, ?, NOW(), NOW())
     ");
 
-    $stmt->execute([$data['email'], $hashedPassword, $firstName, $lastName]);
+    $stmt->execute([
+        $data['email'],
+        $hashedPassword,
+        $firstName,
+        $lastName,
+        $gdprConsent
+    ]);
 
     echo json_encode([
         'success' => true,
