@@ -154,3 +154,9 @@ docs/xml/
 # ----------------------------------------------------------
 wave-admin/
 components/backup/
+.env
+
+# secrets
+.env
+*.env
+back/.env
