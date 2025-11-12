@@ -160,3 +160,8 @@ components/backup/
 .env
 *.env
 back/.env
+
+# secrets
+.env
+*.env
+back/.env
